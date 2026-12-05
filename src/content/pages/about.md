@@ -1,6 +1,7 @@
 ---
 title: About The Pulse
-intro: The Pulse is a student-run medical journal at Vassar College. Each issue pairs reviews of new medical research with original student artwork.
+intro: The Pulse is a student-run medical journal at Vassar College. Each issue
+  pairs reviews of new medical research with original student artwork pieces.
 ---
 
 ## What we publish
