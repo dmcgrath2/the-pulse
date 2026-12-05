@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import { getReviews, getIssues, pad, issueUrl } from '../../lib/content';
+
+const reviews = await getReviews();
+const issues = await getIssues();
+const byIssue = issues
+  .map((i) => ({ issue: i, items: reviews.filter((r) => r.data.issue === i.data.number) }))
+  .filter((g) => g.items.length);
+---
+<Base theme="dark" active="reviews" field="corner" title="Long reviews" description="In-depth reviews of new medical research, 10–20 minutes each.">
+  <div slot="hero" class="wrap page-head">
+    <h1 class="big">REVIEWS</h1>
+    <p class="intro">In-depth looks at one area of current research: what the evidence shows, what it doesn't, and why it matters. 10–20 minutes each.</p>
+  </div>
+
+  {byIssue.map(({ issue, items }) => (
+    <section class="wrap group" aria-labelledby={`i${issue.data.number}`}>
+      <div class="section-head group-head">
+        <h2 id={`i${issue.data.number}`} class="group-h">Issue {pad(issue.data.number)} <span class="season">{issue.data.season}</span></h2>
+        <a href={issueUrl(issue.data.number)} class="meta link-more">Whole issue →</a>
+      </div>
+      <div class="grid">{items.map((r) => <ReviewCard review={r} />)}</div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-block: 64px 44px; }
+  .big { font: 900 clamp(58px, 9vw, 110px)/.88 var(--sans); letter-spacing: -.03em; }
+  .intro { max-width: 380px; font: 400 18px/1.5 var(--serif); color: rgba(255,255,255,.9); }
+  .group { padding-block: 56px 24px; }
+  .group-head { border-bottom: 1px solid rgba(255,255,255,.2); padding-bottom: 18px; margin-bottom: 36px; }
+  .group-h { font: 800 32px/1 var(--sans); }
+  .season { font: 500 13px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.62); margin-left: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 36px; }
+  .group:last-of-type { padding-bottom: 80px; }
+  @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .page-head { padding-block: 34px 26px; }
+    .intro { font-size: 16px; }
+    .group { padding-block: 32px 8px; }
+    .group-h { font-size: 24px; }
+    .grid { grid-template-columns: 1fr; gap: 26px; }
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap inner">
+    <div class="who">
+      <img src="/brand/pulse-badge-white.png" alt="" width="64" height="64" />
+      <span>The Pulse · A Medical Journal at Vassar · © {year}</span>
+    </div>
+    <nav class="links meta" aria-label="Footer">
+      <a href="/submit/">Get involved</a>
+      <a href="/about/#our-team">Our team</a>
+      <a href="/about/#contact">Contact</a>
+      <a href="https://www.instagram.com/" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--ink); color: #fff; border-top: 1px solid rgba(255,255,255,.15); }
+  .inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-block: 40px; }
+  .who { display: flex; align-items: center; gap: 16px; font: 500 13px/1.4 var(--sans); color: rgba(255,255,255,.75); }
+  .who img { width: 64px; height: 64px; object-fit: contain; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 28px; color: rgba(255,255,255,.8); }
+  .links a { padding: 12px 0; }
+  .links a:hover { color: #fff; }
+</style>

@@ -1,0 +1,25 @@
+---
+import Art from './Art.astro';
+import { flashUrl, pad, readMinutes, type Flash } from '../lib/content';
+interface Props { flash: Flash; }
+const { flash } = Astro.props;
+const d = flash.data;
+---
+<a href={flashUrl(flash)} class="flash-tile card-link">
+  <Art src={d.art} label="Art" ratio="1/1" tone="red" class="ft-art" />
+  <div class="ft-body">
+    <p class="meta meta-xs ft-meta"><span>{pad(d.order)}</span><span>{d.field}</span><span class="soft">{readMinutes(flash)} min</span></p>
+    <h3 class="ft-title"><span class="card-title">{d.title}</span></h3>
+    <p class="meta meta-xs soft">Art — {d.artist}</p>
+  </div>
+</a>
+
+<style>
+  .flash-tile { display: flex; gap: 18px; align-items: center; padding: 20px; background: var(--red-band); color: #fff; height: 100%; transition: background-color .15s ease; }
+  .flash-tile:hover { background: #b5121a; }
+  .flash-tile :global(.ft-art) { flex: none; width: 96px; }
+  .ft-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .ft-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .soft { color: rgba(255,255,255,.85); }
+  .ft-title { font: 700 18px/1.2 var(--sans); }
+</style>

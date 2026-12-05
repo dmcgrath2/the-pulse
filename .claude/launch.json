@@ -1,0 +1,4 @@
+{"version":"0.0.1","configurations":[
+ {"name":"site","runtimeExecutable":"npx","runtimeArgs":["astro","dev","--port","4321"],"port":4321},
+ {"name":"design","runtimeExecutable":"python3","runtimeArgs":["-m","http.server","4310","-d","_design-reference"],"port":4310}
+]}

@@ -1,0 +1,128 @@
+---
+import { getCurrentIssue, pad } from '../lib/content';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  variant: 'dark' | 'paper';
+  active?: 'issue' | 'reviews' | 'flash' | 'archive' | 'about';
+}
+const { variant, active } = Astro.props;
+const current = await getCurrentIssue();
+const nav = [
+  { key: 'issue', label: `Issue ${pad(current.data.number)}`, href: '/' },
+  { key: 'reviews', label: 'Reviews', href: '/reviews/' },
+  { key: 'flash', label: 'Flash', href: '/flash/' },
+  { key: 'archive', label: 'Archive', href: '/archive/' },
+  { key: 'about', label: 'About', href: '/about/' },
+];
+---
+<header class:list={['site-header', `site-header--${variant}`]}>
+  <div class="bar wrap">
+    <a href="/" class="brand" aria-label="The Pulse, home">
+      {variant === 'dark' ? (
+        <>
+          <img src="/brand/pulse-badge-white.png" alt="" width="46" height="46" class="badge" />
+          <span class="brand-text">
+            <span class="brand-name">THE PULSE</span>
+            <span class="brand-sub">A Medical Journal at Vassar</span>
+          </span>
+        </>
+      ) : (
+        <Wordmark class="wordmark" height={50} />
+      )}
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      {nav.map((n) => (
+        <a href={n.href} aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>
+      ))}
+    </nav>
+
+    <div class="actions">
+      <a href="/submit/" class:list={['pill', variant === 'dark' ? 'pill--solid' : 'pill--red']}>Submit</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="sr-only">Menu</span>
+        <span class="bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <nav aria-label="Main, mobile">
+      {nav.map((n) => (
+        <a href={n.href} aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>
+      ))}
+      <a href="/submit/">Submit your work</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  for (const header of document.querySelectorAll<HTMLElement>('.site-header')) {
+    const btn = header.querySelector<HTMLButtonElement>('.menu-btn')!;
+    const menu = header.querySelector<HTMLElement>('.mobile-menu')!;
+    const close = () => { btn.setAttribute('aria-expanded', 'false'); menu.hidden = true; };
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    matchMedia('(min-width: 961px)').addEventListener('change', close);
+  }
+</script>
+
+<style>
+  .site-header { position: relative; z-index: 10; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 14px; flex: none; }
+
+  .nav { display: flex; gap: 34px; font: 600 13px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+  .nav a { padding: 8px 0 6px; border-bottom: 2px solid transparent; }
+  .actions { display: flex; align-items: center; gap: 12px; }
+
+  /* dark (browsing) */
+  .site-header--dark .bar { padding-block: 26px; border-bottom: 1px solid rgba(255,255,255,.85); }
+  .site-header--dark .badge { width: 46px; height: 46px; object-fit: contain; }
+  .brand-text { display: flex; flex-direction: column; gap: 3px; }
+  .brand-name { font: 800 18px/1 var(--sans); letter-spacing: .02em; }
+  .brand-sub { font: 500 11px/1 var(--sans); opacity: .8; }
+  .site-header--dark .nav a { color: rgba(255,255,255,.8); }
+  .site-header--dark .nav a:hover { color: #fff; }
+  .site-header--dark .nav a[aria-current='page'] { color: #fff; border-bottom-color: #fff; }
+
+  /* paper (reading): black bar with the white wordmark and a red rule */
+  .site-header--paper { background: var(--ink); border-bottom: 3px solid var(--red); color: #fff; }
+  .site-header--paper .bar { padding-block: 16px; }
+  .site-header--paper :global(.wordmark) { height: 50px; }
+  .site-header--paper .nav { font-size: 12px; letter-spacing: .08em; gap: 30px; }
+  .site-header--paper .nav a { color: rgba(255,255,255,.8); }
+  .site-header--paper .nav a:hover { color: #fff; }
+  .site-header--paper .nav a[aria-current='page'] { color: #fff; border-bottom-color: var(--red-on-dark); }
+  .pill--red { background: var(--red); color: #fff; border-color: var(--red); }
+  .pill--red:hover { background: var(--red-bright); border-color: var(--red-bright); }
+
+  /* mobile */
+  .menu-btn { display: none; width: 44px; height: 44px; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
+  .bars { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .bars span { display: block; height: 2px; background: currentColor; transition: transform .2s ease, width .2s ease; }
+  .bars span:first-child { width: 22px; }
+  .bars span:last-child { width: 16px; }
+  .menu-btn[aria-expanded='true'] .bars span:first-child { transform: translateY(4px) rotate(45deg); width: 22px; }
+  .menu-btn[aria-expanded='true'] .bars span:last-child { transform: translateY(-4px) rotate(-45deg); width: 22px; }
+
+  .mobile-menu nav { display: flex; flex-direction: column; padding: 8px var(--gutter) 20px; }
+  .mobile-menu a { padding: 14px 0; font: 700 22px/1.1 var(--sans); border-bottom: 1px solid rgba(127,127,127,.25); }
+  .mobile-menu a[aria-current='page'] { color: var(--red-on-dark); }
+
+  @media (max-width: 960px) {
+    .nav, .actions .pill { display: none; }
+    .menu-btn { display: inline-flex; align-items: center; justify-content: flex-end; }
+    .site-header--dark .bar { padding-block: 16px; border-bottom-color: rgba(255,255,255,.8); }
+    .site-header--dark .badge { width: 36px; height: 36px; }
+    .brand-name { font-size: 15px; }
+    .brand-sub { display: none; }
+    .site-header--paper .bar { padding-block: 12px; }
+    .site-header--paper :global(.wordmark) { height: 38px; }
+  }
+</style>

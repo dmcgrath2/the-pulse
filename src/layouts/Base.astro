@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  theme: 'dark' | 'paper';
+  active?: 'issue' | 'reviews' | 'flash' | 'archive' | 'about';
+  /** Dark pages: which gradient to put behind the header and hero. */
+  field?: 'center' | 'corner';
+  image?: string;
+}
+const { title, description = 'A student-run medical journal at Vassar College: reviews of new medical research, paired with student art.', theme, active, field = 'center', image } = Astro.props;
+const fullTitle = title ? `${title} | The Pulse` : 'The Pulse | A Medical Journal at Vassar';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#0b0707" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+</head>
+<body class={`theme-${theme}`}>
+  <a href="#main" class="skip">Skip to content</a>
+  {theme === 'dark' ? (
+    <div class:list={['field', { 'field--corner': field === 'corner' }]}>
+      <SiteHeader variant="dark" active={active} />
+      <slot name="hero" />
+    </div>
+  ) : (
+    <>
+      <SiteHeader variant="paper" active={active} />
+      <slot name="hero" />
+    </>
+  )}
+  <main id="main">
+    <slot />
+  </main>
+  <SiteFooter />
+</body>
+</html>

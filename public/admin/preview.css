@@ -1,0 +1,9 @@
+/* Makes the editor's preview pane look roughly like the reading pages. */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
+body { background: #f6f2ee; color: #231a1a; font: 400 19px/1.7 'Source Serif 4', Georgia, serif; padding: 24px 32px; max-width: 720px; }
+h1, h2, h3 { font-family: Montserrat, sans-serif; font-weight: 800; color: #1d1515; letter-spacing: -.01em; line-height: 1.15; }
+h1 { font-size: 40px; }
+h2 { font-size: 28px; margin-top: 36px; }
+blockquote { margin: 16px 0; font: 700 28px/1.25 Montserrat, sans-serif; color: #c4161c; }
+img { max-width: 100%; }
+a { color: #a3121a; }

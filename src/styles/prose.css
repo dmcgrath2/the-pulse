@@ -1,0 +1,24 @@
+/* Article text for long reviews, flash pieces and About pages (written in Markdown). */
+.prose { font: 400 20px/1.7 var(--serif); color: #231a1a; counter-reset: sec; }
+.prose p { margin: 0 0 24px; }
+.prose--dropcap > p:first-child::first-letter { float: left; font: 900 84px/.8 var(--sans); color: var(--red); margin: 8px 12px 0 0; }
+.prose h2:not(.refs-h) { font: 800 30px/1.15 var(--sans); letter-spacing: -.01em; color: var(--ink-soft); margin: 40px 0 20px; scroll-margin-top: 24px; }
+.prose--numbered h2:not(.refs-h) { counter-increment: sec; }
+.prose--numbered h2:not(.refs-h)::before { content: counter(sec, decimal-leading-zero) ' — '; color: var(--red); }
+.prose h3 { font: 700 22px/1.25 var(--sans); margin: 32px 0 14px; }
+.prose blockquote { margin: 14px 0 38px; font: 700 32px/1.25 var(--sans); letter-spacing: -.01em; color: var(--red); text-wrap: balance; }
+.prose blockquote p { margin: 0; }
+.prose blockquote p::before { content: '“'; }
+.prose blockquote p::after { content: '”'; }
+.prose img { width: 100%; border: 1px solid var(--paper-line); margin: 8px 0 10px; }
+.prose a { color: var(--red-text); text-decoration: underline; text-underline-offset: 3px; }
+.prose a:hover { color: var(--red-deep); }
+.prose > ul, .prose > ol { margin: 0 0 24px; padding-left: 1.2em; }
+.prose strong { font-weight: 650; }
+
+@media (max-width: 760px) {
+  .prose { font-size: 18px; line-height: 1.65; }
+  .prose--dropcap > p:first-child::first-letter { font-size: 60px; margin: 6px 10px 0 0; }
+  .prose h2:not(.refs-h) { font-size: 24px; }
+  .prose blockquote { font-size: 24px; }
+}

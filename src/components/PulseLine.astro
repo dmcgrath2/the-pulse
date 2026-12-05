@@ -1,0 +1,15 @@
+---
+/** The ECG trace from the logo, drawn as a dashed line. */
+interface Props { color?: string; height?: number; class?: string; }
+const { color = '#fff', height = 60, class: cls = '' } = Astro.props;
+---
+<svg class:list={['pulse-line', cls]} viewBox="0 0 560 60" preserveAspectRatio="none" height={height} fill="none" aria-hidden="true" focusable="false">
+  <polyline points="0,40 200,40 215,22 232,52 252,4 272,56 290,30 305,40 560,40"
+    stroke={color} stroke-width="2" stroke-dasharray="7 5" vector-effect="non-scaling-stroke" />
+</svg>
+
+<style>
+  .pulse-line { display: block; width: 100%; }
+  .pulse-line polyline { stroke-dashoffset: 0; animation: trace 2.4s linear infinite; }
+  @keyframes trace { to { stroke-dashoffset: -48; } }
+</style>

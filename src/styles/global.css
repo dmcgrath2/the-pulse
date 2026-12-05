@@ -1,0 +1,136 @@
+/* The Pulse: design tokens and shared styles.
+   Browsing pages (home, archive, lists) are dark red/black.
+   Reading pages (reviews, flash, about) are warm paper with a white header. */
+
+@import '@fontsource-variable/montserrat';
+@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/source-serif-4/wght-italic.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+:root {
+  /* colour */
+  --red: #c4161c;
+  --red-bright: #d0121a;
+  --red-deep: #8a0a0f;
+  --red-darkest: #6d070b;
+  --red-band: #a80f15;
+  --red-text: #a3121a; /* red that passes contrast on paper */
+  --red-on-dark: #ff6b6b;
+  --pink-on-dark: #ff8a8a;
+  --ink: #0b0707;
+  --ink-soft: #1d1515;
+  --paper: #f6f2ee;
+  --paper-line: #d8ccc5;
+  --paper-muted: #4a3a3a;
+  --paper-faint: #6a5454;
+
+  /* type */
+  --sans: 'Montserrat Variable', Montserrat, system-ui, sans-serif;
+  --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  /* layout */
+  --gutter: clamp(20px, 5vw, 64px);
+  --max: 1280px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, figure, blockquote { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+body.theme-dark { background: var(--ink); color: #fff; }
+body.theme-paper { background: var(--paper); color: var(--ink-soft); }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Accessibility */
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: #fff; color: var(--ink); padding: 10px 14px; font: 600 14px var(--sans);
+  border-radius: 4px;
+}
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+.theme-paper :focus-visible { outline-color: var(--red); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Small mono meta text, as used across the design */
+.meta {
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.meta-sm { font-size: 11px; }
+.meta-xs { font-size: 10px; }
+.meta-row { display: flex; flex-wrap: wrap; column-gap: 24px; row-gap: 6px; }
+
+/* The red/black gradient field used behind dark headers */
+.field {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 70% 90% at 75% 20%, var(--red-bright) 0%, var(--red-deep) 45%, transparent 75%),
+    radial-gradient(ellipse 60% 70% at 20% 90%, var(--red-darkest) 0%, transparent 70%),
+    var(--ink);
+  overflow: hidden;
+}
+.field--corner {
+  background:
+    radial-gradient(ellipse 60% 120% at 85% 0%, var(--red) 0%, var(--red-darkest) 45%, transparent 80%),
+    var(--ink);
+}
+.field::before {
+  /* film grain */
+  content: '';
+  position: absolute; inset: 0; z-index: -1;
+  opacity: .35; mix-blend-mode: overlay; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (max-width: 760px) {
+  .field {
+    background:
+      radial-gradient(ellipse 110% 70% at 80% 10%, var(--red-bright) 0%, #7a090d 50%, transparent 80%),
+      var(--ink);
+  }
+}
+
+/* Pills */
+.pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 18px; border-radius: 999px;
+  font: 700 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,.5); cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.pill--solid { background: #fff; color: var(--ink); border-color: #fff; }
+.pill--solid:hover { background: #ffe3e3; }
+.pill:not(.pill--solid):hover { border-color: #fff; background: rgba(255,255,255,.08); }
+
+/* Section heading row: title left, link right */
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+}
+.link-more { color: var(--pink-on-dark); }
+.link-more:hover { color: #fff; }
+
+/* Card hover: title underline only; no lift, no shadow */
+.card-link { display: block; }
+.card-link .card-title { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .25s ease; }
+.card-link:hover .card-title, .card-link:focus-visible .card-title { background-size: 100% 2px; }
+.card-link .art img { transition: transform .4s ease; }
+.card-link:hover .art img { transform: scale(1.03); }

@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="37bb39a8-f7ee-46de-91b9-6204df5d3147.js"></script>
+
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics=""><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><style>/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("e9dbb827-7811-4f09-ab46-05fc37f7cecf.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("c8f1fe85-8ee6-4541-b445-da27b6e6feb8.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* symbols2 */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("42eef6a6-7490-4e38-a351-999de15319f3.woff2") format('woff2');
+  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("a7b6aefb-dcd4-44c4-84a9-b6577ec589c3.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("22001a90-97d1-4fe3-bec9-96f160b52fcf.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("e50752e1-61f5-4dc2-90de-40e7d8214195.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("7b42c750-16c1-46a6-b97c-92eded2ba84d.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("c23377b6-d61a-449c-9bc3-f8cc0769af14.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* symbols2 */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("5f90c729-50d5-4641-90fd-dc34eda9c7e2.woff2") format('woff2');
+  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("177bfd06-1a8b-44b6-bb74-33cbed871caf.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("0d5f6ce6-ec30-4442-a99b-d7be158b4a9e.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("53e9c930-71cf-4810-aa15-f93f38ec819c.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("c20c00cf-a5a9-4c28-9f16-0b270093bd10.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("bab678d2-d3cf-4e4a-99e1-9448c2f55b0c.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("42ac35b2-9ee1-475c-961e-3a55fece3796.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("5986cac6-56ca-4395-bdd9-4e2ecb314ef2.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("0c76efe1-c251-4308-807f-21880b81209d.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("c20c00cf-a5a9-4c28-9f16-0b270093bd10.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("bab678d2-d3cf-4e4a-99e1-9448c2f55b0c.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("42ac35b2-9ee1-475c-961e-3a55fece3796.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("5986cac6-56ca-4395-bdd9-4e2ecb314ef2.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("0c76efe1-c251-4308-807f-21880b81209d.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("c20c00cf-a5a9-4c28-9f16-0b270093bd10.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("bab678d2-d3cf-4e4a-99e1-9448c2f55b0c.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("42ac35b2-9ee1-475c-961e-3a55fece3796.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("5986cac6-56ca-4395-bdd9-4e2ecb314ef2.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("0c76efe1-c251-4308-807f-21880b81209d.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("c20c00cf-a5a9-4c28-9f16-0b270093bd10.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("bab678d2-d3cf-4e4a-99e1-9448c2f55b0c.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("42ac35b2-9ee1-475c-961e-3a55fece3796.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("5986cac6-56ca-4395-bdd9-4e2ecb314ef2.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("0c76efe1-c251-4308-807f-21880b81209d.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("c20c00cf-a5a9-4c28-9f16-0b270093bd10.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("bab678d2-d3cf-4e4a-99e1-9448c2f55b0c.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("42ac35b2-9ee1-475c-961e-3a55fece3796.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("5986cac6-56ca-4395-bdd9-4e2ecb314ef2.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("0c76efe1-c251-4308-807f-21880b81209d.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("6f97d7d0-8453-48d5-ae92-86f9de1d157f.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fa5836f1-2f7a-4eaf-b756-6763ea849389.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("d1a10217-3808-4f35-857a-2b960c1c4b5b.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("77d80b7f-132e-4ce3-80d9-a0e99e0a0a23.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("44c77775-e122-4af7-a515-6e2fb54705a5.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("21bfc61f-40d9-466b-8252-91ec796b84dc.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("de1ebf64-9137-4694-9d8c-7b42a03de62a.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("2bb90db0-85ba-41ce-b91a-c50c2ee71da8.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("f1d7f1e8-4336-4942-b855-1c7c73604304.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("945a2c45-55ca-4edd-85df-9e03d6b0e615.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("0e9b07b8-3b64-4847-ac40-095f1c274b8c.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("2e7fc207-81c4-46ee-9480-80c8903084b5.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("de1ebf64-9137-4694-9d8c-7b42a03de62a.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("2bb90db0-85ba-41ce-b91a-c50c2ee71da8.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("f1d7f1e8-4336-4942-b855-1c7c73604304.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("945a2c45-55ca-4edd-85df-9e03d6b0e615.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("0e9b07b8-3b64-4847-ac40-095f1c274b8c.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("2e7fc207-81c4-46ee-9480-80c8903084b5.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style><style>body{margin:0;background:#e9e5e1;font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#c4161c;text-decoration:none}a:hover{color:#8f0d12}.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#1a1a1a}.dv-opts{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55)}.dv-card{max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}.dv-opt:target .dv-oid{background:#c4161c;color:#fff}.dv-next{margin:22px 0 0;font:12px/1.5 system-ui,sans-serif;color:rgba(0,0,0,.5)}.dv-note{max-width:760px;font:13px/1.6 system-ui,sans-serif;color:rgba(0,0,0,.65);margin:0 0 24px}</style></helmet>
+
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">Three clean home-page styles</span></div>
+<div class="dv-opts">
+
+<!-- 2a GALLERY WHITE -->
+<div class="dv-opt" id="2a"><div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a>Gallery White: pure white, lots of space, red only as a signal</div>
+<div class="dv-card" data-screen-label="2a Gallery White" style="width:1280px;background:#fff;color:#141111">
+  <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 72px;border-bottom:1px solid #ece8e6">
+    <img src="9462f9e7-0533-425f-9687-0cd3deff5edf.jpg" alt="The Pulse — A Medical Journal at Vassar" style="height:54px;width:auto;justify-self:start">
+    <nav style="display:flex;gap:36px;font:500 13px Montserrat;color:#6b6262"><span style="color:#141111">Issue</span><span>Reviews</span><span>Flash</span><span>Archive</span><span>About</span></nav>
+    <span style="justify-self:end;font:400 12px 'IBM Plex Mono';color:#6b6262">No. 06 — Fall 2026</span>
+  </div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:88px;padding:96px 72px;align-items:center">
+    <div style="aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#f3efed 0 12px,#faf8f7 12px 24px);display:flex;align-items:flex-end;padding:16px;font:400 11px 'IBM Plex Mono';color:#8a7f7f">feature artwork · Lena Ruiz</div>
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;align-items:center;gap:12px;font:500 12px 'IBM Plex Mono';color:#c4161c"><span style="width:8px;height:8px;border-radius:50%;background:#c4161c"></span>Featured review</div>
+      <h1 style="margin:0;font:700 54px/1.06 Montserrat;letter-spacing:-.025em;text-wrap:balance">The Quiet Organ: What GLP-1 Drugs Are Teaching Us About Addiction</h1>
+      <p style="margin:0;font:400 20px/1.55 'Source Serif 4';color:#5a5050;text-wrap:pretty">Semaglutide was built for blood sugar. New trials suggest it may be quieting the brain's reward circuitry too.</p>
+      <div style="display:flex;gap:28px;font:400 12px 'IBM Plex Mono';color:#6b6262;padding-top:24px;border-top:1px solid #ece8e6"><span>Maya Okafor</span><span>Art — Lena Ruiz</span><span>14 min</span></div>
+    </div>
+  </div>
+  <div style="padding:0 72px 96px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:20px;margin-bottom:40px;border-bottom:1px solid #141111"><h2 style="margin:0;font:700 15px Montserrat;letter-spacing:.02em">Long reviews</h2><span style="font:400 12px 'IBM Plex Mono';color:#6b6262">View all →</span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px">
+      <sc-for list="{{ reviewsRest }}" as="r" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="aspect-ratio:1;background:repeating-linear-gradient(135deg,#f3efed 0 10px,#faf8f7 10px 20px);display:flex;align-items:flex-end;padding:12px;font:400 10px 'IBM Plex Mono';color:#8a7f7f">artwork · {{ r.artist }}</div>
+          <span style="font:500 11px 'IBM Plex Mono';color:#c4161c">{{ r.tag }} · {{ r.min }} min</span>
+          <h3 style="margin:0;font:600 22px/1.25 Montserrat;letter-spacing:-.01em;text-wrap:balance">{{ r.title }}</h3>
+          <span style="font:400 11px 'IBM Plex Mono';color:#8a7f7f">{{ r.author }} · Art {{ r.artist }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="padding:0 72px 96px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:20px;margin-bottom:0;border-bottom:1px solid #141111"><h2 style="margin:0;font:700 15px Montserrat;letter-spacing:.02em">Flash <span style="font:400 12px 'IBM Plex Mono';color:#6b6262;margin-left:10px">under 3 minutes</span></h2><span style="font:400 12px 'IBM Plex Mono';color:#6b6262">All flash →</span></div>
+    <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr))">
+      <sc-for list="{{ flash }}" as="f" hint-placeholder-count="6">
+        <div style="display:flex;flex-direction:column;gap:14px;padding:24px 20px 0 0;border-right:1px solid #ece8e6;margin-right:20px">
+          <span style="font:500 12px 'IBM Plex Mono';color:#c4161c">{{ f.n }}</span>
+          <div style="aspect-ratio:1;background:repeating-linear-gradient(135deg,#f3efed 0 8px,#faf8f7 8px 16px)"></div>
+          <div style="font:600 15px/1.3 Montserrat;text-wrap:balance">{{ f.title }}</div>
+          <span style="font:400 10px 'IBM Plex Mono';color:#8a7f7f">{{ f.tag }} · {{ f.min }} min</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="padding:28px 72px;border-top:1px solid #ece8e6;display:flex;justify-content:space-between;font:400 12px 'IBM Plex Mono';color:#8a7f7f"><span>The Pulse · A Medical Journal at Vassar</span><span>© 2026</span></div>
+</div></div>
+
+<!-- 2b MIDNIGHT -->
+<div class="dv-opt" id="2b"><div class="dv-olabel"><a class="dv-oid" href="#2b">2b</a>Midnight: full-bleed art, black, one red line</div>
+<div class="dv-card" data-screen-label="2b Midnight" style="width:1280px;background:#0a0909;color:#f4f1f0">
+  <div style="position:relative;aspect-ratio:16/9;background:repeating-linear-gradient(135deg,#171414 0 14px,#100e0e 14px 28px)">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,9,.7) 0%,rgba(10,9,9,0) 22%,rgba(10,9,9,0) 45%,#0a0909 100%)"></div>
+    <div style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:28px 72px">
+      <img src="d6ed2057-853f-4b52-8ea3-0847b37ae9a3.png" alt="The Pulse" style="width:56px;height:56px;object-fit:contain">
+      <nav style="display:flex;gap:40px;font:500 13px Montserrat"><span>Issue 06</span><span style="opacity:.6">Reviews</span><span style="opacity:.6">Flash</span><span style="opacity:.6">Archive</span><span style="opacity:.6">About</span></nav>
+    </div>
+    <span style="position:absolute;top:50%;right:72px;font:400 11px 'IBM Plex Mono';color:rgba(255,255,255,.45)">full-bleed feature artwork · Lena Ruiz</span>
+    <div style="position:absolute;left:72px;right:72px;bottom:64px;display:flex;flex-direction:column;gap:24px">
+      <span style="font:500 12px 'IBM Plex Mono';color:#ff4d4f">Featured review · Neuro-Endocrinology</span>
+      <h1 style="margin:0;font:700 76px/1.0 Montserrat;letter-spacing:-.03em;max-width:980px;text-wrap:balance">The Quiet Organ: What GLP-1 Drugs Are Teaching Us About Addiction</h1>
+      <div style="display:flex;gap:28px;font:400 12px 'IBM Plex Mono';color:rgba(255,255,255,.65)"><span>Maya Okafor</span><span>Art — Lena Ruiz</span><span>14 min</span></div>
+    </div>
+  </div>
+  <svg width="1280" height="40" sc-camel-view-box="0 0 1280 40" fill="none" style="display:block"><polyline points="0,20 560,20 580,8 598,34 620,2 642,38 662,20 1280,20" stroke="#c4161c" stroke-width="1.5"></polyline></svg>
+  <div style="padding:72px 72px 40px">
+    <h2 style="margin:0 0 12px;font:500 12px 'IBM Plex Mono';color:rgba(255,255,255,.5)">Long reviews</h2>
+    <sc-for list="{{ reviewsRest }}" as="r" hint-placeholder-count="3">
+      <div style="display:grid;grid-template-columns:60px minmax(0,1fr) 220px;gap:40px;align-items:center;padding:32px 0;border-top:1px solid rgba(255,255,255,.1)">
+        <span style="font:400 13px 'IBM Plex Mono';color:rgba(255,255,255,.4)">{{ r.min }}′</span>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h3 style="margin:0;font:600 34px/1.12 Montserrat;letter-spacing:-.02em;text-wrap:balance">{{ r.title }}</h3>
+          <span style="font:400 12px 'IBM Plex Mono';color:rgba(255,255,255,.5)"><span style="color:#ff4d4f">{{ r.tag }}</span>  ·  {{ r.author }}  ·  Art {{ r.artist }}</span>
+        </div>
+        <div style="aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#1c1818 0 8px,#141111 8px 16px)"></div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="padding:40px 72px 88px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px"><h2 style="margin:0;font:700 40px Montserrat;letter-spacing:-.02em">Flash</h2><span style="font:400 12px 'IBM Plex Mono';color:rgba(255,255,255,.5)">six findings · under three minutes each</span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+      <sc-for list="{{ flash }}" as="f" hint-placeholder-count="6">
+        <div style="position:relative;aspect-ratio:3/2;background:repeating-linear-gradient(135deg,#1a1616 0 10px,#121010 10px 20px);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;overflow:hidden">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,9,9,.95))"></div>
+          <span style="position:absolute;top:18px;left:22px;font:500 10px 'IBM Plex Mono';background:#c4161c;color:#fff;padding:4px 8px">{{ f.min }} min</span>
+          <div style="position:relative;display:flex;flex-direction:column;gap:8px"><span style="font:400 11px 'IBM Plex Mono';color:rgba(255,255,255,.55)">{{ f.tag }} · Art {{ f.artist }}</span><div style="font:600 20px/1.2 Montserrat">{{ f.title }}</div></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="padding:32px 72px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;font:400 12px 'IBM Plex Mono';color:rgba(255,255,255,.45)"><span>The Pulse · A Medical Journal at Vassar</span><span>Archive · Team · Contact</span></div>
+</div></div>
+
+<!-- 2c RED FIELD -->
+<div class="dv-opt" id="2c"><div class="dv-olabel"><a class="dv-oid" href="#2c">2c</a>Red Field: flat brand red cover + typographic contents page</div>
+<div class="dv-card" data-screen-label="2c Red Field" style="width:1280px;background:#fff;color:#141111">
+  <div style="background:#c4161c;color:#fff;padding:0 72px 72px">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.4)">
+      <div style="display:flex;align-items:center;gap:14px"><img src="d6ed2057-853f-4b52-8ea3-0847b37ae9a3.png" alt="The Pulse" style="width:48px;height:48px;object-fit:contain"><span style="font:700 15px Montserrat;letter-spacing:.04em">THE PULSE</span></div>
+      <nav style="display:flex;gap:36px;font:500 13px Montserrat"><span>Contents</span><span>Reviews</span><span>Flash</span><span>Archive</span><span>About</span></nav>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:64px;padding-top:64px;align-items:end">
+      <div style="display:flex;flex-direction:column;gap:32px">
+        <div style="font:800 190px/.8 Montserrat;letter-spacing:-.05em">06</div>
+        <div style="display:flex;gap:40px;font:500 13px 'IBM Plex Mono'"><span>Fall 2026</span><span>4 reviews</span><span>6 flash</span><span>10 artists</span></div>
+        <div style="padding-top:28px;border-top:1px solid rgba(255,255,255,.4);display:flex;flex-direction:column;gap:14px">
+          <span style="font:500 12px 'IBM Plex Mono'">Cover story</span>
+          <h1 style="margin:0;font:700 44px/1.08 Montserrat;letter-spacing:-.02em;text-wrap:balance">The Quiet Organ: What GLP-1 Drugs Are Teaching Us About Addiction</h1>
+        </div>
+      </div>
+      <div style="aspect-ratio:4/5;background:repeating-linear-gradient(135deg,rgba(255,255,255,.14) 0 12px,rgba(255,255,255,.05) 12px 24px);display:flex;align-items:flex-end;padding:16px;font:400 11px 'IBM Plex Mono'">cover artwork · Lena Ruiz</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:72px;padding:80px 72px 88px">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:16px;border-bottom:2px solid #141111"><h2 style="margin:0;font:800 28px Montserrat;letter-spacing:-.01em">Reviews</h2><span style="font:400 12px 'IBM Plex Mono';color:#6b6262">10–20 min</span></div>
+      <sc-for list="{{ reviewsRest }}" as="r" hint-placeholder-count="3">
+        <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid #ece8e6">
+          <div style="aspect-ratio:1;background:repeating-linear-gradient(135deg,#f3efed 0 8px,#faf8f7 8px 16px)"></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><span style="font:500 11px 'IBM Plex Mono';color:#c4161c">{{ r.tag }} · {{ r.min }} min</span><div style="font:600 22px/1.2 Montserrat;letter-spacing:-.01em">{{ r.title }}</div><span style="font:400 11px 'IBM Plex Mono';color:#8a7f7f">{{ r.author }} · Art {{ r.artist }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:16px;border-bottom:2px solid #c4161c"><h2 style="margin:0;font:800 28px Montserrat;letter-spacing:-.01em;color:#c4161c">Flash</h2><span style="font:400 12px 'IBM Plex Mono';color:#6b6262">≤ 3 min</span></div>
+      <sc-for list="{{ flash }}" as="f" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:18px 0;border-bottom:1px solid #ece8e6">
+          <span style="font:500 12px 'IBM Plex Mono';color:#c4161c">{{ f.n }}</span>
+          <div style="display:flex;flex-direction:column;gap:5px"><span style="font:600 17px/1.25 Montserrat">{{ f.title }}</span><span style="font:400 11px 'IBM Plex Mono';color:#8a7f7f">{{ f.tag }} · Art {{ f.artist }}</span></div>
+          <span style="font:400 11px 'IBM Plex Mono';color:#6b6262">{{ f.min }}′</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="padding:0 72px 72px">
+    <div style="font:500 12px 'IBM Plex Mono';color:#6b6262;margin-bottom:18px">Art in this issue</div>
+    <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px">
+      <sc-for list="{{ flash }}" as="f" hint-placeholder-count="6"><div style="aspect-ratio:3/4;background:repeating-linear-gradient(135deg,#f3efed 0 8px,#faf8f7 8px 16px);display:flex;align-items:flex-end;padding:8px;font:400 9px 'IBM Plex Mono';color:#8a7f7f">{{ f.artist }}</div></sc-for>
+    </div>
+  </div>
+  <div style="background:#141111;color:rgba(255,255,255,.6);padding:28px 72px;display:flex;justify-content:space-between;font:400 12px 'IBM Plex Mono'"><span>The Pulse · A Medical Journal at Vassar</span><span>© 2026</span></div>
+</div></div>
+
+</div>
+<p class="dv-next">Try next: "take <a class="dv-oid" href="#2b">2b</a> through the review and flash pages" · "<a class="dv-oid" href="#2a">2a</a> but with the red cover from <a class="dv-oid" href="#2c">2c</a>" · "mobile for <a class="dv-oid" href="#2c">2c</a>"</p>
+</section>
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">The Pulse — web UI, first pass</span></div>
+<p class="dv-note">System: dark red/black gradient (from the brand slide) for browsing — home and archive; warm paper + white header with the red wordmark for reading. Montserrat (matches the logo) for display, Source Serif 4 for long-form body, IBM Plex Mono for meta. Long reviews and Flash pieces live in separate home sections; Flash gets its own red band and compact square-art cards. Every piece carries an art slot + artist credit. All titles are placeholders.</p>
+<div class="dv-opts">
+
+<!-- 1a HOME DESKTOP -->
+<div class="dv-opt" id="1a"><div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Home — desktop</div>
+<div class="dv-card" data-screen-label="Home desktop" style="width:1280px;background:#0b0707;color:#fff">
+  <div style="position:relative;background:radial-gradient(ellipse 70% 90% at 75% 20%, #d0121a 0%, #8a0a0f 45%, transparent 75%), radial-gradient(ellipse 60% 70% at 20% 90%, #6d070b 0%, transparent 70%), #0b0707;overflow:hidden">
+    <div style="position:absolute;inset:0;opacity:{{ grainOpacity }};mix-blend-mode:overlay;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' sc-camel-base-frequency='.9' sc-camel-num-octaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E&quot;)"></div>
+    <div style="position:relative;display:flex;align-items:center;justify-content:space-between;padding:26px 64px;border-bottom:1px solid rgba(255,255,255,.85);margin:0 0">
+      <div style="display:flex;align-items:center;gap:14px">
+        <img src="d6ed2057-853f-4b52-8ea3-0847b37ae9a3.png" alt="The Pulse" style="width:46px;height:46px;object-fit:contain">
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="font:800 18px/1 Montserrat;letter-spacing:.02em">THE PULSE</span><span style="font:500 11px/1 Montserrat;opacity:.8">A Medical Journal at Vassar</span></div>
+      </div>
+      <nav style="display:flex;gap:34px;font:600 13px/1 Montserrat;letter-spacing:.06em;text-transform:uppercase">
+        <span style="border-bottom:2px solid #fff;padding-bottom:6px">Issue 06</span><span style="opacity:.8">Reviews</span><span style="opacity:.8">Flash</span><span style="opacity:.8">Archive</span><span style="opacity:.8">About</span>
+      </nav>
+      <div style="display:flex;gap:18px;align-items:center"><span style="font:500 12px 'IBM Plex Mono';opacity:.8">Search</span><span style="font:700 12px/1 Montserrat;letter-spacing:.08em;text-transform:uppercase;background:#fff;color:#0b0707;padding:12px 18px;border-radius:999px">Submit</span></div>
+    </div>
+
+    <sc-if value="{{ showMasthead }}" hint-placeholder-val="{{ false }}">
+      <div style="position:relative;padding:90px 64px 70px">
+        <div style="font:500 13px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-bottom:24px">Issue 06 · Fall 2026 · 4 reviews · 6 flash</div>
+        <div style="font:900 200px/.86 Montserrat;letter-spacing:-.03em">THE<br>PULSE:</div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:26px">
+          <div style="font:500 36px/1.1 Montserrat">A Medical Journal at Vassar</div>
+          <svg width="520" height="120" sc-camel-view-box="0 0 520 120" fill="none"><polyline points="0,80 150,80 170,50 195,105 225,5 255,115 280,60 300,80 400,80 410,68 420,86 430,80 510,80" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"></polyline></svg>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showFeature }}" hint-placeholder-val="{{ true }}">
+      <div style="position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;padding:72px 64px 80px;align-items:end">
+        <div style="display:flex;flex-direction:column;gap:26px">
+          <div style="display:flex;gap:10px;align-items:center;font:500 12px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase"><span style="background:#fff;color:#8a0a0f;padding:5px 9px;border-radius:3px;font-weight:500">Featured review</span><span style="opacity:.85">Issue 06 · Fall 2026</span></div>
+          <h1 style="margin:0;font:800 68px/1.0 Montserrat;letter-spacing:-.025em;text-wrap:balance">The Quiet Organ: What GLP-1 Drugs Are Teaching Us About Addiction</h1>
+          <p style="margin:0;font:400 21px/1.5 'Source Serif 4';max-width:560px;opacity:.92;text-wrap:pretty">Semaglutide was built for blood sugar. A wave of new trials suggests it may be quieting the brain's reward circuitry too.</p>
+          <div style="display:flex;gap:26px;font:500 12px 'IBM Plex Mono';letter-spacing:.06em;text-transform:uppercase;opacity:.9"><span>By Maya Okafor</span><span>Art — Lena Ruiz</span><span>14 min read</span></div>
+          <svg width="100%" height="60" sc-camel-view-box="0 0 560 60" sc-camel-preserve-aspect-ratio="none" fill="none"><polyline points="0,40 200,40 215,22 232,52 252,4 272,56 290,30 305,40 560,40" stroke="#fff" stroke-width="2" stroke-dasharray="7 5"></polyline></svg>
+        </div>
+        <div style="aspect-ratio:4/5;border-radius:4px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.09) 0 10px,rgba(255,255,255,.02) 10px 20px);border:1px solid rgba(255,255,255,.35);display:flex;align-items:flex-end;padding:18px;font:500 11px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase">Feature artwork · 4:5 · Lena Ruiz</div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="padding:80px 64px 72px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:18px;margin-bottom:36px">
+      <h2 style="margin:0;font:800 40px/1 Montserrat;letter-spacing:-.01em">Long Reviews</h2>
+      <span style="font:500 12px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:#ff8a8a">In-depth · 10–20 min · All reviews →</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px">
+      <sc-for list="{{ reviewsRest }}" as="r" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="aspect-ratio:4/3;border-radius:3px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 10px,rgba(255,255,255,.015) 10px 20px);border:1px solid rgba(255,255,255,.18);display:flex;align-items:flex-end;padding:12px;font:500 10px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)">Artwork · {{ r.artist }}</div>
+          <div style="display:flex;gap:12px;font:500 11px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase"><span style="color:#ff6b6b">{{ r.tag }}</span><span style="opacity:.6">{{ r.min }} min read</span></div>
+          <h3 style="margin:0;font:700 25px/1.15 Montserrat;letter-spacing:-.01em;text-wrap:balance">{{ r.title }}</h3>
+          <p style="margin:0;font:400 16px/1.5 'Source Serif 4';opacity:.78;text-wrap:pretty">{{ r.dek }}</p>
+          <div style="font:500 11px 'IBM Plex Mono';letter-spacing:.06em;text-transform:uppercase;opacity:.6">By {{ r.author }} · Art {{ r.artist }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(100deg,#8a0a0f 0%,#c4161c 55%,#9b0c12 100%);padding:64px 64px 70px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:34px;gap:40px">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font:500 12px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase">Quick reads · under 3 min</span>
+        <h2 style="margin:0;font:900 64px/.9 Montserrat;letter-spacing:-.02em">FLASH</h2>
+      </div>
+      <p style="margin:0;max-width:380px;font:400 17px/1.45 'Source Serif 4'">One new study, one finding, one piece of art. The fastest way through this issue.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.25)">
+      <sc-for list="{{ flash }}" as="f" hint-placeholder-count="6">
+        <div style="display:flex;gap:18px;padding:20px;background:#a80f15;align-items:center">
+          <div style="flex:none;width:96px;height:96px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.14) 0 7px,rgba(255,255,255,.03) 7px 14px);border:1px solid rgba(255,255,255,.4);display:flex;align-items:flex-end;padding:6px;font:500 8px 'IBM Plex Mono';letter-spacing:.06em;text-transform:uppercase">Art</div>
+          <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+            <div style="display:flex;gap:10px;font:500 10px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase"><span>{{ f.n }}</span><span>{{ f.tag }}</span><span style="opacity:.8">{{ f.min }} min</span></div>
+            <div style="font:700 18px/1.2 Montserrat;text-wrap:balance">{{ f.title }}</div>
+            <div style="font:500 10px 'IBM Plex Mono';letter-spacing:.06em;text-transform:uppercase;opacity:.8">Art — {{ f.artist }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="padding:72px 64px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:30px"><h2 style="margin:0;font:800 32px/1 Montserrat">Past Issues</h2><span style="font:500 12px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:#ff8a8a">Full archive →</span></div>
+    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px">
+      <sc-for list="{{ pastIssues }}" as="i" hint-placeholder-count="5">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="aspect-ratio:3/4;background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 9px,rgba(255,255,255,.015) 9px 18px);border:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;justify-content:space-between;padding:14px"><span style="font:900 40px/1 Montserrat">{{ i.n }}</span><span style="font:500 9px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;opacity:.65">Cover art</span></div>
+          <div style="font:600 14px Montserrat">Issue {{ i.n }} <span style="font-weight:500;opacity:.6">· {{ i.season }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="border-top:1px solid rgba(255,255,255,.15);padding:40px 64px;display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:16px"><img src="d6ed2057-853f-4b52-8ea3-0847b37ae9a3.png" alt="" style="width:64px;height:64px;object-fit:contain"><span style="font:500 13px Montserrat;opacity:.7">The Pulse · A Medical Journal at Vassar · © 2026</span></div>
+    <div style="display:flex;gap:28px;font:500 12px 'IBM Plex Mono';letter-spacing:.06em;text-transform:uppercase;opacity:.75"><span>Get involved</span><span>Our team</span><span>Contact</span><span>Instagram</span></div>
+  </div>
+</div></div>
+
+<!-- 1b HOME MOBILE -->
+<div class="dv-opt" id="1b"><div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Home — mobile</div>
+<div class="dv-card" data-screen-label="Home mobile" style="width:390px;background:#0b0707;color:#fff">
+  <div style="background:radial-gradient(ellipse 110% 70% at 80% 10%, #d0121a 0%, #7a090d 50%, transparent 80%), #0b0707">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.8)">
+      <div style="display:flex;align-items:center;gap:10px"><img src="d6ed2057-853f-4b52-8ea3-0847b37ae9a3.png" alt="" style="width:36px;height:36px;object-fit:contain"><span style="font:800 15px Montserrat">THE PULSE</span></div>
+      <div style="width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:6px"><span style="width:22px;height:2px;background:#fff"></span><span style="width:16px;height:2px;background:#fff"></span></div>
+    </div>
+    <div style="padding:28px 20px 34px;display:flex;flex-direction:column;gap:18px">
+      <div style="aspect-ratio:4/5;background:repeating-linear-gradient(135deg,rgba(255,255,255,.09) 0 9px,rgba(255,255,255,.02) 9px 18px);border:1px solid rgba(255,255,255,.35);display:flex;align-items:flex-end;padding:12px;font:500 10px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase">Feature artwork · Lena Ruiz</div>
+      <div style="font:500 11px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;opacity:.85">Featured review · Issue 06</div>
+      <h1 style="margin:0;font:800 34px/1.02 Montserrat;letter-spacing:-.02em">The Quiet Organ: What GLP-1 Drugs Are Teaching Us About Addiction</h1>
+      <div style="display:flex;gap:14px;font:500 11px 'IBM Plex Mono';letter-spacing:.06em;text-transform:uppercase;opacity:.85"><span>Neuro-Endo</span><span>14 min</span><span>Art — L. Ruiz</span></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;padding:0 20px 18px;border-bottom:1px solid rgba(255,255,255,.15)"><span style="flex:1;text-align:center;padding:13px 0;background:#fff;color:#0b0707;font:700 12px Montserrat;letter-spacing:.08em;text-transform:uppercase;border-radius:999px">Reviews</span><span style="flex:1;text-align:center;padding:13px 0;border:1px solid rgba(255,255,255,.5);font:700 12px Montserrat;letter-spacing:.08em;text-transform:uppercase;border-radius:999px">Flash</span></div>
+  <div style="padding:28px 20px;display:flex;flex-direction:column;gap:26px">
+    <h2 style="margin:0;font:800 26px Montserrat">Long Reviews</h2>
+    <sc-for list="{{ reviewsRest }}" as="r" hint-placeholder-count="3">
+      <div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px">
+        <div style="aspect-ratio:4/5;background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 7px,rgba(255,255,255,.015) 7px 14px);border:1px solid rgba(255,255,255,.18);display:flex;align-items:flex-end;padding:6px;font:500 8px 'IBM Plex Mono';text-transform:uppercase;opacity:.8">Art</div>
+        <div style="display:flex;flex-direction:column;gap:7px"><span style="font:500 10px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:#ff6b6b">{{ r.tag }} · {{ r.min }} min</span><div style="font:700 17px/1.2 Montserrat">{{ r.title }}</div><span style="font:500 10px 'IBM Plex Mono';text-transform:uppercase;opacity:.6">Art {{ r.artist }}</span></div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="background:linear-gradient(160deg,#8a0a0f,#c4161c);padding:30px 20px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px"><h2 style="margin:0;font:900 40px/.9 Montserrat">FLASH</h2><span style="font:500 10px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase">Under 3 min</span></div>
+    <div style="display:flex;gap:12px;overflow:hidden">
+      <sc-for list="{{ flash }}" as="f" hint-placeholder-count="3">
+        <div style="flex:none;width:210px;display:flex;flex-direction:column;gap:10px;background:#a80f15;padding:12px;border:1px solid rgba(255,255,255,.3)">
+          <div style="aspect-ratio:1;background:repeating-linear-gradient(135deg,rgba(255,255,255,.14) 0 7px,rgba(255,255,255,.03) 7px 14px);display:flex;align-items:flex-end;padding:6px;font:500 8px 'IBM Plex Mono';text-transform:uppercase">Art — {{ f.artist }}</div>
+          <span style="font:500 10px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase">{{ f.tag }} · {{ f.min }} min</span>
+          <div style="font:700 16px/1.2 Montserrat">{{ f.title }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div></div>
+
+<!-- 1c LONG REVIEW DESKTOP -->
+<div class="dv-opt" id="1c"><div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Long review — desktop</div>
+<div class="dv-card" data-screen-label="Review desktop" style="width:1280px;background:#f6f2ee;color:#1d1515">
+  <div style="background:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 64px;border-bottom:3px solid #c4161c">
+    <img src="9462f9e7-0533-425f-9687-0cd3deff5edf.jpg" alt="The Pulse — A Medical Journal at Vassar" style="height:62px;width:auto">
+    <nav style="display:flex;gap:30px;font:600 12px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:#1d1515"><span>Issue 06</span><span style="color:#c4161c">Reviews</span><span>Flash</span><span>Archive</span><span>About</span></nav>
+  </div>
+  <div style="height:3px;background:#e6dcd6"><div style="width:32%;height:3px;background:#c4161c"></div></div>
+  <div style="padding:64px 64px 0;max-width:1000px">
+    <div style="display:flex;gap:10px;font:500 12px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;margin-bottom:22px"><span style="background:#1d1515;color:#fff;padding:5px 9px;border-radius:3px">Long review</span><span style="border:1px solid #c4161c;color:#a3121a;padding:4px 9px;border-radius:3px">Neuro-Endocrinology</span><span style="border:1px solid #c4161c;color:#a3121a;padding:4px 9px;border-radius:3px">Addiction</span></div>
+    <h1 style="margin:0 0 22px;font:800 64px/1.02 Montserrat;letter-spacing:-.025em;text-wrap:balance">The Quiet Organ: What GLP-1 Drugs Are Teaching Us About Addiction</h1>
+    <p style="margin:0;font:400 24px/1.45 'Source Serif 4';color:#4a3a3a;max-width:820px;text-wrap:pretty">Semaglutide was built for blood sugar. A wave of new trials suggests it may be quieting the brain's reward circuitry too.</p>
+  </div>
+  <div style="margin:40px 64px 0;display:flex;gap:40px;padding:18px 0;border-top:1px solid #d8ccc5;border-bottom:1px solid #d8ccc5;font:500 12px 'IBM Plex Mono';letter-spacing:.06em;text-transform:uppercase;color:#4a3a3a"><span>By <b style="color:#1d1515;font-weight:500">Maya Okafor</b> ’27</span><span>Art — <b style="color:#1d1515;font-weight:500">Lena Ruiz</b> ’28</span><span>14 min read</span><span>Sep 18, 2026</span></div>
+  <div style="margin:36px 64px 0;aspect-ratio:21/9;background:repeating-linear-gradient(135deg,rgba(196,22,28,.08) 0 12px,rgba(196,22,28,.02) 12px 24px);border:1px solid #d8ccc5;display:flex;align-items:flex-end;padding:18px;font:500 11px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:#7a5a5a">Lead artwork · 21:9 · Lena Ruiz, “Satiety,” gouache</div>
+  <div style="display:grid;grid-template-columns:300px minmax(0,680px);gap:80px;padding:56px 64px 80px">
+    <aside style="display:flex;flex-direction:column;gap:28px">
+      <div style="background:#1d1515;color:#fff;padding:24px;border-radius:4px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:10px;font:600 12px Montserrat;letter-spacing:.1em;text-transform:uppercase"><svg width="34" height="16" sc-camel-view-box="0 0 34 16" fill="none"><polyline points="0,10 10,10 13,4 17,15 21,1 24,10 34,10" stroke="#ff4b4b" stroke-width="2"></polyline></svg>Key findings</div>
+        <sc-for list="{{ keyFindings }}" as="k" hint-placeholder-count="3">
+          <div style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font:400 15px/1.45 'Source Serif 4'"><span style="font:500 11px/1.9 'IBM Plex Mono';color:#ff6b6b">{{ k.n }}</span><span>{{ k.text }}</span></div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;font:500 13px Montserrat;color:#4a3a3a">
+        <span style="font:500 11px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;color:#1d1515">Contents</span>
+        <span style="color:#c4161c;font-weight:700">01 — A drug for the gut</span><span>02 — Rewards, rewired</span><span>03 — What the trials show</span><span>04 — Open questions</span><span>References</span>
+      </div>
+    </aside>
+    <article style="font:400 20px/1.7 'Source Serif 4';color:#231a1a;display:flex;flex-direction:column;gap:24px">
+      <p style="margin:0;text-wrap:pretty"><span style="float:left;font:900 84px/.8 Montserrat;color:#c4161c;margin:8px 12px 0 0">W</span>hen patients on semaglutide began telling their doctors they'd stopped wanting a drink after work, the reports were anecdotal. Two years later, they are the basis of more than a dozen registered clinical trials.</p>
+      <p style="margin:0;text-wrap:pretty">GLP-1 receptor agonists mimic a hormone released by the gut after a meal. But receptors for that hormone also sit in the ventral tegmental area and nucleus accumbens — the same circuitry implicated in nearly every form of addiction.</p>
+      <h2 style="margin:16px 0 0;font:800 30px/1.15 Montserrat;letter-spacing:-.01em;color:#1d1515"><span style="color:#c4161c">02 —</span> Rewards, rewired</h2>
+      <p style="margin:0;text-wrap:pretty">In rodent models, GLP-1 agonists reduced dopamine release in response to alcohol, nicotine and cocaine. Early human imaging data point the same direction, though sample sizes remain small.</p>
+      <blockquote style="margin:14px 0;padding:6px 0 6px 0;font:700 32px/1.25 Montserrat;letter-spacing:-.01em;color:#c4161c;text-wrap:balance">“The question is no longer whether the gut talks to the brain’s reward system — it’s how loudly.”</blockquote>
+      <figure style="margin:8px 0;display:flex;flex-direction:column;gap:10px">
+        <div style="aspect-ratio:3/2;background:repeating-linear-gradient(135deg,rgba(196,22,28,.08) 0 12px,rgba(196,22,28,.02) 12px 24px);border:1px solid #d8ccc5;display:flex;align-items:flex-end;padding:14px;font:500 10px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:#7a5a5a">Inline artwork · 3:2</div>
+        <figcaption style="font:500 12px 'IBM Plex Mono';letter-spacing:.04em;color:#6a5454">Art — Lena Ruiz ’28. Reward pathway, reimagined.</figcaption>
+      </figure>
+      <p style="margin:0;text-wrap:pretty">Still, reviewers caution that most of the evidence comes from populations recruited for obesity or diabetes, not for substance use disorders…</p>
+      <div style="margin-top:20px;border-top:3px solid #1d1515;padding-top:22px;display:flex;flex-direction:column;gap:10px">
+        <span style="font:500 11px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase">References</span>
+        <span style="font:400 14px/1.5 'Source Serif 4';color:#4a3a3a">1. Author A, et al. Title of reviewed study. <i>Journal</i>. 2026;00:000–000.</span>
+        <span style="font:400 14px/1.5 'Source Serif 4';color:#4a3a3a">2. Author B, et al. Title of reviewed study. <i>Journal</i>. 2025;00:000–000.</span>
+      </div>
+    </article>
+  </div>
+  <div style="background:#0b0707;color:#fff;padding:44px 64px;display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:40px;align-items:center">
+    <span style="font:800 26px/1.1 Montserrat">Next in<br>Issue 06</span>
+    <div style="display:flex;flex-direction:column;gap:8px;border-left:1px solid rgba(255,255,255,.2);padding-left:28px"><span style="font:500 11px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:#ff6b6b">Oncology · 18 min</span><span style="font:700 20px/1.2 Montserrat">Tumor Whisperers: Liquid Biopsies and the Race to Catch Cancer Early</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px;border-left:1px solid rgba(255,255,255,.2);padding-left:28px"><span style="font:500 11px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:#ff6b6b">Flash · Cardiology · 2 min</span><span style="font:700 20px/1.2 Montserrat">Your Heart Keeps Time — Literally</span></div>
+  </div>
+</div></div>
+
+<!-- 1d LONG REVIEW MOBILE -->
+<div class="dv-opt" id="1d"><div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Long review — mobile</div>
+<div class="dv-card" data-screen-label="Review mobile" style="width:390px;background:#f6f2ee;color:#1d1515">
+  <div style="background:#fff;display:flex;align-items:center;justify-content:space-between;padding:6px 14px;border-bottom:3px solid #c4161c"><img src="9462f9e7-0533-425f-9687-0cd3deff5edf.jpg" alt="The Pulse" style="height:44px;width:auto"><div style="width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:6px"><span style="width:22px;height:2px;background:#1d1515"></span><span style="width:16px;height:2px;background:#1d1515"></span></div></div>
+  <div style="height:3px;background:#e6dcd6"><div style="width:18%;height:3px;background:#c4161c"></div></div>
+  <div style="aspect-ratio:4/3;background:repeating-linear-gradient(135deg,rgba(196,22,28,.08) 0 10px,rgba(196,22,28,.02) 10px 20px);border-bottom:1px solid #d8ccc5;display:flex;align-items:flex-end;padding:12px;font:500 10px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:#7a5a5a">Lead artwork · Lena Ruiz</div>
+  <div style="padding:24px 20px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;font:500 10px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase"><span style="background:#1d1515;color:#fff;padding:4px 8px;border-radius:3px">Long review</span><span style="border:1px solid #c4161c;color:#a3121a;padding:3px 8px;border-radius:3px">Neuro-Endo</span></div>
+    <h1 style="margin:0;font:800 32px/1.04 Montserrat;letter-spacing:-.02em">The Quiet Organ: What GLP-1 Drugs Are Teaching Us About Addiction</h1>
+    <div style="display:flex;flex-direction:column;gap:4px;font:500 11px 'IBM Plex Mono';letter-spacing:.05em;text-transform:uppercase;color:#4a3a3a;border-top:1px solid #d8ccc5;border-bottom:1px solid #d8ccc5;padding:12px 0"><span>By Maya Okafor · 14 min read</span><span>Art — Lena Ruiz</span></div>
+    <div style="background:#1d1515;color:#fff;border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;font:600 11px Montserrat;letter-spacing:.1em;text-transform:uppercase"><span>Key findings</span><span style="font:500 10px 'IBM Plex Mono';opacity:.7">3</span></div>
+      <sc-for list="{{ keyFindings }}" as="k" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px;font:400 15px/1.45 'Source Serif 4'"><span style="font:500 10px/2 'IBM Plex Mono';color:#ff6b6b">{{ k.n }}</span><span>{{ k.text }}</span></div></sc-for>
+    </div>
+    <p style="margin:6px 0 0;font:400 18px/1.65 'Source Serif 4'"><span style="float:left;font:900 60px/.8 Montserrat;color:#c4161c;margin:6px 10px 0 0">W</span>hen patients on semaglutide began telling their doctors they'd stopped wanting a drink after work, the reports were anecdotal. Two years later, they are the basis of more than a dozen trials.</p>
+  </div>
+  <div style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#fff;border-top:1px solid #d8ccc5;font:500 11px 'IBM Plex Mono';letter-spacing:.06em;text-transform:uppercase"><span>01 / 04 — A drug for the gut</span><span style="color:#c4161c">Contents ↑</span></div>
+</div></div>
+
+<!-- 1e FLASH DESKTOP -->
+<div class="dv-opt" id="1e"><div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Flash piece — desktop</div>
+<div class="dv-card" data-screen-label="Flash desktop" style="width:1280px;background:#f6f2ee;color:#1d1515">
+  <div style="background:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 64px;border-bottom:3px solid #c4161c">
+    <img src="9462f9e7-0533-425f-9687-0cd3deff5edf.jpg" alt="The Pulse" style="height:62px;width:auto">
+    <nav style="display:flex;gap:30px;font:600 12px Montserrat;letter-spacing:.08em;text-transform:uppercase"><span>Issue 06</span><span>Reviews</span><span style="color:#c4161c">Flash</span><span>Archive</span><span>About</span></nav>
+  </div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:640px">
+    <div style="background:linear-gradient(160deg,#c4161c,#6d070b);padding:40px;display:flex">
+      <div style="flex:1;background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 12px,rgba(255,255,255,.03) 12px 24px);border:1px solid rgba(255,255,255,.45);display:flex;align-items:flex-end;padding:16px;font:500 11px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:#fff">Flash artwork · 1:1 · Theo Marsh</div>
+    </div>
+    <div style="padding:56px 64px;display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font:900 44px/1 Montserrat;color:#c4161c;letter-spacing:-.01em">FLASH</span>
+        <div style="display:flex;align-items:center;gap:8px;font:500 12px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:#c4161c"></span>2 min read · 02 / 06</div>
+      </div>
+      <span style="font:500 12px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;color:#a3121a">Cardiology</span>
+      <h1 style="margin:0;font:800 50px/1.02 Montserrat;letter-spacing:-.02em;text-wrap:balance">Your Heart Keeps Time — Literally</h1>
+      <div style="font:500 12px 'IBM Plex Mono';letter-spacing:.06em;text-transform:uppercase;color:#4a3a3a">By Jonah Pierce · Art — Theo Marsh</div>
+      <div style="border-left:0;background:#fff;border:1px solid #e0d4cd;border-top:4px solid #c4161c;padding:18px 20px;display:flex;flex-direction:column;gap:8px">
+        <span style="font:600 11px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:#c4161c">The finding</span>
+        <span style="font:600 19px/1.4 'Source Serif 4'">Heart muscle cells run their own circadian clock, and heart surgery outcomes differ by time of day.</span>
+      </div>
+      <p style="margin:0;font:400 19px/1.65 'Source Serif 4';text-wrap:pretty">Researchers tracked clock-gene activity in cardiac tissue and found it peaks and dips independently of the brain’s master clock. Patients operated on in the afternoon showed fewer post-surgical complications — a hint that timing could become a free, low-risk intervention.</p>
+      <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid #d8ccc5;font:600 13px Montserrat"><span style="color:#6a5454">← Sleep Clears More Than You Think</span><span style="color:#c4161c">Next flash: The Antibiotic Found in a Nose →</span></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- 1f FLASH MOBILE -->
+<div class="dv-opt" id="1f"><div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>Flash piece — mobile (swipe between flashes)</div>
+<div class="dv-card" data-screen-label="Flash mobile" style="width:390px;background:#f6f2ee;color:#1d1515">
+  <div style="background:#fff;display:flex;align-items:center;justify-content:space-between;padding:6px 14px;border-bottom:3px solid #c4161c"><img src="9462f9e7-0533-425f-9687-0cd3deff5edf.jpg" alt="The Pulse" style="height:44px;width:auto"><span style="font:500 11px 'IBM Plex Mono';padding:14px 4px">✕</span></div>
+  <div style="display:flex;gap:4px;padding:10px 14px 0"><span style="flex:1;height:3px;background:#c4161c"></span><span style="flex:1;height:3px;background:#c4161c"></span><span style="flex:1;height:3px;background:#dccfc8"></span><span style="flex:1;height:3px;background:#dccfc8"></span><span style="flex:1;height:3px;background:#dccfc8"></span><span style="flex:1;height:3px;background:#dccfc8"></span></div>
+  <div style="margin:14px;aspect-ratio:1;background:linear-gradient(160deg,#c4161c,#6d070b);padding:14px;display:flex"><div style="flex:1;background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 9px,rgba(255,255,255,.03) 9px 18px);border:1px solid rgba(255,255,255,.45);display:flex;align-items:flex-end;padding:10px;font:500 9px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:#fff">Flash artwork · Theo Marsh</div></div>
+  <div style="padding:6px 20px 26px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;justify-content:space-between;font:500 11px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase"><span style="color:#c4161c;font-weight:500">Flash · Cardiology</span><span>2 min</span></div>
+    <h1 style="margin:0;font:800 30px/1.05 Montserrat;letter-spacing:-.02em">Your Heart Keeps Time — Literally</h1>
+    <div style="background:#fff;border:1px solid #e0d4cd;border-top:4px solid #c4161c;padding:14px 16px;font:600 16px/1.45 'Source Serif 4'">Heart cells run their own circadian clock; surgery outcomes differ by time of day.</div>
+    <p style="margin:0;font:400 17px/1.6 'Source Serif 4'">Researchers tracked clock-gene activity in cardiac tissue and found it peaks and dips independently of the brain’s master clock…</p>
+    <div style="font:500 10px 'IBM Plex Mono';letter-spacing:.06em;text-transform:uppercase;color:#6a5454">By Jonah Pierce · Art — Theo Marsh</div>
+  </div>
+</div></div>
+
+<!-- 1g ARCHIVE DESKTOP -->
+<div class="dv-opt" id="1g"><div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>Issue archive — desktop</div>
+<div class="dv-card" data-screen-label="Archive desktop" style="width:1280px;background:#0b0707;color:#fff">
+  <div style="background:radial-gradient(ellipse 60% 120% at 85% 0%, #c4161c 0%, #6d070b 45%, transparent 80%), #0b0707">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:26px 64px;border-bottom:1px solid rgba(255,255,255,.85)">
+      <div style="display:flex;align-items:center;gap:14px"><img src="d6ed2057-853f-4b52-8ea3-0847b37ae9a3.png" alt="" style="width:46px;height:46px;object-fit:contain"><span style="font:800 18px Montserrat">THE PULSE</span></div>
+      <nav style="display:flex;gap:34px;font:600 13px Montserrat;letter-spacing:.06em;text-transform:uppercase"><span style="opacity:.8">Issue 06</span><span style="opacity:.8">Reviews</span><span style="opacity:.8">Flash</span><span style="border-bottom:2px solid #fff;padding-bottom:6px">Archive</span><span style="opacity:.8">About</span></nav>
+    </div>
+    <div style="padding:64px 64px 44px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px">
+      <h1 style="margin:0;font:900 110px/.88 Montserrat;letter-spacing:-.03em">ARCHIVE</h1>
+      <p style="margin:0;max-width:360px;font:400 18px/1.5 'Source Serif 4';opacity:.9">Every issue, every piece, every artwork since 2024. Browse by issue or filter by field.</p>
+    </div>
+  </div>
+  <div style="padding:26px 64px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.12)">
+    <sc-for list="{{ topics }}" as="t" hint-placeholder-count="8"><span style="font:600 12px Montserrat;letter-spacing:.04em;padding:10px 16px;border-radius:999px;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.fg }}">{{ t.name }}</span></sc-for>
+  </div>
+  <div style="padding:44px 64px 72px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 36px">
+    <sc-for list="{{ issues }}" as="i" hint-placeholder-count="6">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="position:relative;aspect-ratio:4/3;background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 10px,rgba(255,255,255,.015) 10px 20px);border:1px solid rgba(255,255,255,.2);display:flex;flex-direction:column;justify-content:space-between;padding:18px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font:900 64px/.9 Montserrat">{{ i.n }}</span><sc-if value="{{ i.current }}" hint-placeholder-val="{{ false }}"><span style="background:#c4161c;font:500 10px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;padding:5px 8px">Current</span></sc-if></div>
+          <span style="font:500 10px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;opacity:.65">Cover art · {{ i.artist }}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:800 22px Montserrat">Issue {{ i.n }}</span><span style="font:500 12px 'IBM Plex Mono';letter-spacing:.06em;text-transform:uppercase;opacity:.7">{{ i.season }}</span></div>
+        <div style="display:flex;gap:14px;font:500 11px 'IBM Plex Mono';letter-spacing:.06em;text-transform:uppercase;color:#ff8a8a"><span>{{ i.reviews }} reviews</span><span>{{ i.flash }} flash</span><span style="color:rgba(255,255,255,.6)">Gallery →</span></div>
+      </div>
+    </sc-for>
+  </div>
+</div></div>
+
+<!-- 1h ARCHIVE MOBILE -->
+<div class="dv-opt" id="1h"><div class="dv-olabel"><a class="dv-oid" href="#1h">1h</a>Issue archive — mobile</div>
+<div class="dv-card" data-screen-label="Archive mobile" style="width:390px;background:#0b0707;color:#fff">
+  <div style="background:radial-gradient(ellipse 120% 100% at 90% 0%, #c4161c 0%, #6d070b 50%, transparent 85%), #0b0707">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.8)"><div style="display:flex;align-items:center;gap:10px"><img src="d6ed2057-853f-4b52-8ea3-0847b37ae9a3.png" alt="" style="width:36px;height:36px;object-fit:contain"><span style="font:800 15px Montserrat">THE PULSE</span></div><div style="width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:6px"><span style="width:22px;height:2px;background:#fff"></span><span style="width:16px;height:2px;background:#fff"></span></div></div>
+    <h1 style="margin:0;padding:34px 20px 26px;font:900 58px/.9 Montserrat;letter-spacing:-.03em">ARCHIVE</h1>
+  </div>
+  <div style="display:flex;gap:8px;padding:16px 20px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.12)"><sc-for list="{{ topics }}" as="t" hint-placeholder-count="4"><span style="flex:none;font:600 12px Montserrat;padding:12px 14px;border-radius:999px;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.fg }}">{{ t.name }}</span></sc-for></div>
+  <div style="padding:20px;display:flex;flex-direction:column;gap:2px">
+    <sc-for list="{{ issues }}" as="i" hint-placeholder-count="6">
+      <div style="display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)">
+        <div style="aspect-ratio:3/4;background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 7px,rgba(255,255,255,.015) 7px 14px);border:1px solid rgba(255,255,255,.2);display:flex;align-items:flex-start;padding:8px;font:900 22px Montserrat">{{ i.n }}</div>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font:800 18px Montserrat">Issue {{ i.n }}</span><span style="font:500 11px 'IBM Plex Mono';letter-spacing:.06em;text-transform:uppercase;opacity:.7">{{ i.season }}</span><span style="font:500 10px 'IBM Plex Mono';letter-spacing:.06em;text-transform:uppercase;color:#ff8a8a">{{ i.reviews }} reviews · {{ i.flash }} flash</span></div>
+      </div>
+    </sc-for>
+  </div>
+</div></div>
+
+</div>
+<p class="dv-next">Try next: "give <a class="dv-oid" href="#1a">1a</a> the giant masthead hero" (Tweak) · "make Flash cards in <a class="dv-oid" href="#1a">1a</a> more visual, art-first" · "add the art gallery page"</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;homeHero&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Featured review&quot;,&quot;Giant masthead&quot;],&quot;default&quot;:&quot;Featured review&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;grain&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const hero = this.props.homeHero ?? 'Featured review';
+    const reviews = [
+      { title: 'Tumor Whisperers: Liquid Biopsies and the Race to Catch Cancer Early', dek: 'Blood tests that spot circulating tumor DNA are moving from lab to clinic. How good are they, really?', tag: 'Oncology', min: 18, author: 'Priya Natarajan', artist: 'Sam Cole' },
+      { title: 'Rewiring the Rhythm: Gene Editing for Inherited Arrhythmias', dek: 'CRISPR-based therapies aim to correct faulty ion channels before a first cardiac event.', tag: 'Cardiology', min: 12, author: 'Eli Brandt', artist: 'June Park' },
+      { title: "Microbes on the Mind: The Gut–Brain Axis in Parkinson's", dek: 'Could the disease begin in the intestine, decades before the first tremor?', tag: 'Neurology', min: 16, author: 'Ana Reyes', artist: 'Mira Holt' }
+    ];
+    const flash = [
+      ['A Blood Test for Long COVID?', 'Immunology', 3, 'Ava Lin'],
+      ['Your Heart Keeps Time — Literally', 'Cardiology', 2, 'Theo Marsh'],
+      ['Sleep Clears More Than You Think', 'Neurology', 3, 'Rosa Kim'],
+      ['The Antibiotic Found in a Nose', 'Microbiology', 2, 'Dev Shah'],
+      ['mRNA Vaccines Take Aim at Melanoma', 'Oncology', 3, 'Nia Brooks'],
+      ['Why Some Smokers Never Get Lung Cancer', 'Genetics', 2, 'Omar Aziz']
+    ].map((f, i) => ({ n: String(i + 1).padStart(2, '0'), title: f[0], tag: f[1], min: f[2], artist: f[3] }));
+    const seasons = ['Fall 2026', 'Spring 2026', 'Fall 2025', 'Spring 2025', 'Fall 2024', 'Spring 2024'];
+    const artists = ['Lena Ruiz', 'June Park', 'Sam Cole', 'Mira Holt', 'Dev Shah', 'Ava Lin'];
+    const issues = seasons.map((s, i) => ({ n: String(6 - i).padStart(2, '0'), season: s, artist: artists[i], reviews: [4, 4, 5, 3, 4, 3][i], flash: [6, 5, 6, 4, 5, 4][i], current: i === 0 }));
+    const topics = ['All fields', 'Cardiology', 'Oncology', 'Neurology', 'Immunology', 'Genetics', 'Microbiology', 'Endocrinology', 'Public health']
+      .map((name, i) => i === 0 ? { name, bg: '#fff', fg: '#0b0707', border: '#fff' } : { name, bg: 'transparent', fg: '#fff', border: 'rgba(255,255,255,.35)' });
+    return {
+      showFeature: hero === 'Featured review',
+      showMasthead: hero === 'Giant masthead',
+      grainOpacity: (this.props.grain ?? true) ? 0.35 : 0,
+      reviewsRest: reviews,
+      flash,
+      issues,
+      pastIssues: issues.slice(1),
+      topics,
+      keyFindings: [
+        { n: '01', text: 'GLP-1 receptors sit in the brain’s core reward circuitry, not just the gut and pancreas.' },
+        { n: '02', text: 'Early trials show reduced alcohol intake, but most participants were recruited for obesity.' },
+        { n: '03', text: 'Dedicated addiction trials are underway; results expected 2027–28.' }
+      ]
+    };
+  }
+}
+</script>
+
+
+</body></html>

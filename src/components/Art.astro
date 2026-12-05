@@ -1,0 +1,44 @@
+---
+/**
+ * An artwork slot. Shows the uploaded image, or a striped placeholder
+ * with the artist's name until the art arrives.
+ */
+interface Props {
+  src?: string;
+  alt?: string;
+  label: string;          // placeholder text, e.g. "Artwork · Lena Ruiz"
+  ratio?: string;         // CSS aspect-ratio, e.g. "4/3"
+  tone?: 'dark' | 'paper' | 'red';
+  eager?: boolean;
+  class?: string;
+}
+const { src, alt = '', label, ratio = '4/3', tone = 'dark', eager = false, class: cls = '' } = Astro.props;
+---
+<div class:list={['art', `art--${tone}`, cls, { 'art--empty': !src }]} style={`aspect-ratio:${ratio}`}>
+  {src
+    ? <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    : <span class="art-label" aria-hidden="true">{label}</span>}
+</div>
+
+<style>
+  .art { position: relative; overflow: hidden; border-radius: 3px; }
+  .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .art--empty { display: flex; align-items: flex-end; padding: 12px; }
+  .art-label { font: 500 10px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+
+  .art--dark.art--empty {
+    background: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 10px, rgba(255,255,255,.015) 10px 20px);
+    border: 1px solid rgba(255,255,255,.18);
+    color: rgba(255,255,255,.7);
+  }
+  .art--red.art--empty {
+    background: repeating-linear-gradient(135deg, rgba(255,255,255,.14) 0 7px, rgba(255,255,255,.03) 7px 14px);
+    border: 1px solid rgba(255,255,255,.4);
+    color: #fff;
+  }
+  .art--paper.art--empty {
+    background: repeating-linear-gradient(135deg, rgba(196,22,28,.08) 0 12px, rgba(196,22,28,.02) 12px 24px);
+    border: 1px solid var(--paper-line);
+    color: #7a5a5a;
+  }
+</style>

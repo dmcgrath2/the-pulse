@@ -1,0 +1,120 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import '../../styles/prose.css';
+import { getFlash, readMinutes, flashUrl, pad } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const all = await getFlash();
+  return all.map((flash) => ({ params: { slug: flash.id }, props: { flash } }));
+}
+
+const { flash } = Astro.props;
+const d = flash.data;
+const { Content } = await render(flash);
+const set = await getFlash(d.issue);
+const i = set.findIndex((f) => f.id === flash.id);
+const prev = i > 0 ? set[i - 1] : undefined;
+const next = i < set.length - 1 ? set[i + 1] : undefined;
+---
+<Base theme="paper" active="flash" title={d.title} description={d.finding} image={d.art}>
+  <article class="flash" data-prev={prev && flashUrl(prev)} data-next={next && flashUrl(next)}>
+    <ol class="steps" aria-label={`Flash ${i + 1} of ${set.length} in Issue ${pad(d.issue)}`}>
+      {set.map((f, j) => (
+        <li><a href={flashUrl(f)} class:list={['step', { done: j <= i }]} aria-current={j === i ? 'page' : undefined}><span class="sr-only">{f.data.title}</span></a></li>
+      ))}
+    </ol>
+
+    <div class="art-side">
+      <Art src={d.art} alt="" label={`Flash artwork · ${d.artist}`} ratio="1/1" tone="red" eager class="flash-art" />
+    </div>
+
+    <div class="text-side">
+      <div class="top">
+        <span class="word" aria-hidden="true">FLASH</span>
+        <p class="meta counter"><span class="dot" aria-hidden="true"></span>{readMinutes(flash)} min read · {pad(i + 1)} / {pad(set.length)}</p>
+      </div>
+      <p class="meta f-field">{d.field}</p>
+      <p class="meta mrow"><span class="mrow-field">Flash · {d.field}</span><span>{readMinutes(flash)} min · {pad(i + 1)} / {pad(set.length)}</span></p>
+      <h1 class="title">{d.title}</h1>
+      <p class="meta byline">By {d.author} · Art — {d.artist}</p>
+      <div class="finding">
+        <h2 class="finding-h">The finding</h2>
+        <p class="finding-text">{d.finding}</p>
+      </div>
+      <div class="prose flash-prose"><Content /></div>
+      {d.reference && <p class="ref">Source: <span set:html={d.reference.replace(/\*(.+?)\*/g, '<i>$1</i>')} /></p>}
+
+      <nav class="pager" aria-label="More flash">
+        {prev ? <a href={flashUrl(prev)} class="prev">← {prev.data.title}</a> : <a href="/flash/" class="prev">← All flash</a>}
+        {next ? <a href={flashUrl(next)} class="nextl">Next flash: {next.data.title} →</a> : <a href="/" class="nextl">Back to the issue →</a>}
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<script>
+  // On phones, swipe left/right to move between flash pieces (1f).
+  const el = document.querySelector<HTMLElement>('.flash');
+  let x0 = 0, y0 = 0;
+  el?.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  el?.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const to = dx < 0 ? el.dataset.next : el.dataset.prev;
+    if (to) location.href = to;
+  }, { passive: true });
+</script>
+
+<style>
+  .flash { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 640px; }
+  .steps { display: none; }
+  .art-side { background: linear-gradient(160deg, var(--red), var(--red-darkest)); padding: 40px; display: flex; align-items: center; }
+  .art-side :global(.flash-art) { width: 100%; }
+  .art-side :global(.art--empty) { border-color: rgba(255,255,255,.45); background: repeating-linear-gradient(135deg, rgba(255,255,255,.12) 0 12px, rgba(255,255,255,.03) 12px 24px); font-size: 11px; }
+
+  .text-side { padding: 56px 64px; display: flex; flex-direction: column; gap: 22px; max-width: 720px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .word { font: 900 44px/1 var(--sans); color: var(--red); letter-spacing: -.01em; }
+  .counter { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+  .f-field { color: var(--red-text); letter-spacing: .1em; }
+  .mrow { display: none; }
+  .title { font: 800 clamp(30px, 3.9vw, 50px)/1.04 var(--sans); letter-spacing: -.02em; }
+  .byline { color: var(--paper-muted); }
+  .finding { background: #fff; border: 1px solid #e0d4cd; border-top: 4px solid var(--red); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .finding-h { font: 600 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--red-text); }
+  .finding-text { font: 600 19px/1.4 var(--serif); }
+  .flash-prose { font-size: 19px; line-height: 1.65; }
+  .ref { font: 400 14px/1.5 var(--serif); color: var(--paper-muted); }
+
+  .pager { margin-top: auto; display: flex; justify-content: space-between; gap: 24px; padding-top: 20px; border-top: 1px solid var(--paper-line); font: 600 13px/1.35 var(--sans); }
+  .pager a { padding-block: 10px; }
+  .prev { color: var(--paper-faint); }
+  .prev:hover { color: var(--ink-soft); }
+  .nextl { color: var(--red-text); text-align: right; }
+  .nextl:hover { color: var(--red-deep); }
+
+  @media (max-width: 860px) {
+    .flash { grid-template-columns: 1fr; min-height: 0; }
+    .steps { display: flex; gap: 4px; list-style: none; margin: 0; padding: 10px var(--gutter) 0; }
+    .steps li { flex: 1; }
+    .step { display: block; height: 3px; background: #dccfc8; position: relative; }
+    .step::after { content: ''; position: absolute; inset: -10px 0; }
+    .step.done { background: var(--red); }
+    .art-side { margin: 14px var(--gutter) 0; padding: 14px; }
+    .art-side :global(.art--empty) { font-size: 9px; }
+    .text-side { padding: 18px var(--gutter) 32px; gap: 14px; }
+    .top, .f-field { display: none; }
+    .mrow { display: flex; justify-content: space-between; gap: 12px; }
+    .mrow-field { color: var(--red-text); }
+    .byline { order: 1; font-size: 11px; }
+    .ref { order: 1; }
+    .pager { order: 2; flex-direction: column; gap: 0; }
+    .nextl { text-align: left; }
+    .finding { padding: 14px 16px; }
+    .finding-text { font-size: 16px; }
+    .flash-prose { font-size: 17px; }
+  }
+</style>

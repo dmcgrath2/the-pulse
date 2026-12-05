@@ -1,0 +1,39 @@
+---
+import Art from './Art.astro';
+import { readMinutes, reviewUrl, type Review } from '../lib/content';
+interface Props { review: Review; }
+const { review } = Astro.props;
+const d = review.data;
+---
+<article class="review-card">
+  <a href={reviewUrl(review)} class="card-link">
+    <Art src={d.art} label={`Artwork · ${d.artist}`} ratio="4/3" class="rc-art" />
+    <div class="rc-body">
+      <p class="meta meta-sm rc-tags"><span class="tag">{d.field}</span><span class="dim">{readMinutes(review)} min read</span></p>
+      <h3 class="rc-title"><span class="card-title">{d.title}</span></h3>
+      <p class="rc-dek">{d.dek}</p>
+      <p class="meta meta-sm dim2">By {d.author} · Art {d.artist}</p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .card-link { display: flex; flex-direction: column; gap: 16px; }
+  .rc-body { display: flex; flex-direction: column; gap: 14px; }
+  .rc-tags { display: flex; gap: 12px; flex-wrap: wrap; }
+  .tag { color: var(--red-on-dark); }
+  .dim { color: rgba(255,255,255,.65); }
+  .dim2 { color: rgba(255,255,255,.62); }
+  .rc-title { font: 700 25px/1.15 var(--sans); letter-spacing: -.01em; }
+  .rc-dek { font: 400 16px/1.55 var(--serif); color: rgba(255,255,255,.8); }
+
+  @media (max-width: 760px) {
+    /* 1b: thumbnail left, text right */
+    .card-link { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .card-link :global(.rc-art) { aspect-ratio: 4/5 !important; }
+    .rc-body { gap: 7px; }
+    .rc-title { font-size: 17px; line-height: 1.2; }
+    .rc-dek { display: none; }
+    .rc-tags { font-size: 10px; }
+  }
+</style>

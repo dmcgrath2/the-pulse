@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base theme="dark" field="corner" title="Page not found">
+  <div slot="hero" class="wrap nf">
+    <h1 class="big">FLATLINE</h1>
+    <p class="msg">This page doesn't exist. It may have moved when an issue was archived.</p>
+    <p class="links"><a href="/" class="pill pill--solid">Read the current issue</a><a href="/archive/" class="pill">Browse the archive</a></p>
+  </div>
+</Base>
+<style>
+  .nf { padding-block: 80px 96px; display: flex; flex-direction: column; gap: 24px; }
+  .big { font: 900 clamp(58px, 12vw, 160px)/.88 var(--sans); letter-spacing: -.03em; }
+  .msg { font: 400 20px/1.5 var(--serif); max-width: 520px; }
+  .links { display: flex; gap: 12px; flex-wrap: wrap; }
+</style>

@@ -1,0 +1,106 @@
+# Settings for the editor at /admin.
+# The fields here must match src/content.config.ts.
+
+backend:
+  name: github
+  repo: dmcgrath2/the-pulse
+  branch: main
+
+# Lets you try the editor on your own computer: run `npm run cms` and `npm run dev`,
+# then open http://localhost:4321/admin/
+local_backend: true
+
+# Turn this on if you want a "Drafts → In review → Ready" board before anything goes live.
+# publish_mode: editorial_workflow
+
+site_url: https://thepulse-vassar.netlify.app
+logo_url: /brand/pulse-wordmark-admin.png
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: reviews
+    label: Long reviews
+    label_singular: Long review
+    folder: src/content/reviews
+    create: true
+    slug: "{{slug}}"
+    summary: "Issue {{issue}} · {{title}}"
+    sortable_fields: [issue, title, published]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Summary (one sentence under the title), name: dek, widget: text }
+      - { label: Issue number, name: issue, widget: number, value_type: int, min: 1 }
+      - { label: Field, name: field, widget: string, hint: "e.g. Oncology, Neurology, Public Health" }
+      - { label: Extra topics, name: topics, widget: list, required: false, hint: "Optional tags, e.g. Addiction" }
+      - { label: Featured on the home page, name: featured, widget: boolean, default: false, hint: "Only tick this for one review per issue" }
+      - { label: Writer, name: author, widget: string }
+      - { label: Writer class year, name: authorYear, widget: string, required: false, hint: "Two digits, e.g. 27" }
+      - { label: Artist, name: artist, widget: string }
+      - { label: Artist class year, name: artistYear, widget: string, required: false }
+      - { label: Artwork, name: art, widget: image, required: false, hint: "Wide images work best. Leave empty to show a placeholder." }
+      - { label: Artwork caption, name: artCaption, widget: string, required: false, hint: 'e.g. Lena Ruiz, "Satiety," gouache' }
+      - { label: Publish date, name: published, widget: datetime, default: "{{now}}", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Key findings, name: keyFindings, widget: list, required: false, field: { label: Finding, name: finding, widget: text } }
+      - { label: Text, name: body, widget: markdown, hint: "Start each section with a Heading 2. Sections are numbered automatically and listed beside the article." }
+      - { label: References, name: references, widget: list, required: false, field: { label: Reference, name: reference, widget: string }, hint: "One citation per item. Wrap the journal name in *asterisks* for italics." }
+      - { label: Read time in minutes, name: readMinutes, widget: number, value_type: int, required: false, hint: "Leave empty to calculate it from the text" }
+      - { label: Hide from the site (draft), name: draft, widget: boolean, default: false }
+
+  - name: flash
+    label: Flash pieces
+    label_singular: Flash piece
+    folder: src/content/flash
+    create: true
+    slug: "{{slug}}"
+    summary: "Issue {{issue}} · #{{order}} · {{title}}"
+    sortable_fields: [issue, order, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Issue number, name: issue, widget: number, value_type: int, min: 1 }
+      - { label: Position in the issue, name: order, widget: number, value_type: int, min: 1, hint: "1 for the first flash piece, 2 for the second..." }
+      - { label: Field, name: field, widget: string }
+      - { label: The finding (one sentence), name: finding, widget: text }
+      - { label: Writer, name: author, widget: string }
+      - { label: Artist, name: artist, widget: string }
+      - { label: Artwork, name: art, widget: image, required: false, hint: "Square images work best." }
+      - { label: Publish date, name: published, widget: datetime, default: "{{now}}", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Text, name: body, widget: markdown, hint: "One or two short paragraphs." }
+      - { label: Source study, name: reference, widget: string, required: false }
+      - { label: Read time in minutes, name: readMinutes, widget: number, value_type: int, required: false }
+      - { label: Hide from the site (draft), name: draft, widget: boolean, default: false }
+
+  - name: issues
+    label: Issues
+    label_singular: Issue
+    folder: src/content/issues
+    create: true
+    slug: "{{fields.number}}"
+    identifier_field: season
+    summary: "Issue {{number}} · {{season}}"
+    fields:
+      - { label: Issue number, name: number, widget: number, value_type: int, min: 1, hint: "The newest issue is always shown on the home page." }
+      - { label: Season, name: season, widget: string, hint: "e.g. Spring 2027" }
+      - { label: Publish date, name: published, widget: datetime, default: "{{now}}", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Cover art, name: cover, widget: image, required: false }
+      - { label: Cover artist, name: coverArtist, widget: string, required: false }
+
+  - name: pages
+    label: Pages
+    files:
+      - label: About
+        name: about
+        file: src/content/pages/about.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Intro, name: intro, widget: text, required: false }
+          - { label: Text, name: body, widget: markdown }
+      - label: Submit / Get involved
+        name: submit
+        file: src/content/pages/submit.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Intro, name: intro, widget: text, required: false }
+          - { label: Text, name: body, widget: markdown }

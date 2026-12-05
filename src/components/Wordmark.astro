@@ -1,0 +1,24 @@
+---
+/**
+ * The Pulse wordmark, redrawn as a vector so it stays sharp at any size.
+ * White letters with the ECG line running through, as in the logo.
+ * Takes its colour from `color` on the parent (white by default).
+ */
+interface Props { class?: string; height?: number; }
+const { class: cls = '', height = 56 } = Astro.props;
+---
+<svg class:list={['wordmark-svg', cls]} viewBox="80 175 1240 395" height={height} role="img" aria-label="The Pulse: A Medical Journal at Vassar">
+  <g fill="currentColor">
+    <text x="95" y="405" textLength="405" lengthAdjust="spacingAndGlyphs" class="wm-letters">THE</text>
+    <text x="630" y="405" textLength="660" lengthAdjust="spacingAndGlyphs" class="wm-letters">PULSE</text>
+  </g>
+  <polyline fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"
+    points="142,440 350,440 382,416 438,486 470,452 532,566 580,194 606,470 630,440 1288,440" />
+  <text x="1290" y="522" text-anchor="end" textLength="672" lengthAdjust="spacingAndGlyphs" class="wm-sub" fill="currentColor">A Medical Journal at Vassar</text>
+</svg>
+
+<style>
+  .wordmark-svg { display: block; width: auto; color: #fff; overflow: visible; }
+  .wm-letters { font: 800 204px/1 var(--sans); }
+  .wm-sub { font: 500 50px/1 var(--sans); }
+</style>

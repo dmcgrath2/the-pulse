@@ -1,0 +1,26 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import '../styles/prose.css';
+
+const page = await getEntry('pages', 'submit');
+if (!page) throw new Error('Missing src/content/pages/submit.md');
+const { Content } = await render(page);
+---
+<Base theme="paper" title={page.data.title} description={page.data.intro}>
+  <article class="wrap page">
+    <h1 class="title">{page.data.title}</h1>
+    {page.data.intro && <p class="intro">{page.data.intro}</p>}
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .page { padding-block: 64px 96px; }
+  .page > * { max-width: 720px; }
+  .title { font: 800 clamp(34px, 5vw, 56px)/1.04 var(--sans); letter-spacing: -.02em; margin-bottom: 22px; }
+  .intro { font: 400 clamp(19px, 2vw, 24px)/1.45 var(--serif); color: var(--paper-muted); padding-bottom: 32px; margin-bottom: 8px; border-bottom: 1px solid var(--paper-line); }
+  @media (max-width: 760px) { .page { padding-block: 32px 56px; } }
+</style>

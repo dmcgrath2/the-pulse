@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import { getIssues, getReviews, getFlash, getFields, pad, issueUrl, reviewUrl, flashUrl, readMinutes } from '../lib/content';
+
+const issues = await getIssues();
+const reviews = await getReviews();
+const flash = await getFlash();
+const fields = await getFields();
+const currentN = issues[0]?.data.number;
+const firstYear = issues.length ? issues[issues.length - 1].data.published.getUTCFullYear() : new Date().getFullYear();
+const pieces = [
+  ...reviews.map((r) => ({ kind: 'Review', field: r.data.field, title: r.data.title, href: reviewUrl(r), issue: r.data.issue, min: readMinutes(r), artist: r.data.artist })),
+  ...flash.map((f) => ({ kind: 'Flash', field: f.data.field, title: f.data.title, href: flashUrl(f), issue: f.data.issue, min: readMinutes(f), artist: f.data.artist })),
+].sort((a, b) => b.issue - a.issue);
+---
+<Base theme="dark" active="archive" field="corner" title="Archive" description="Every issue of The Pulse, and every piece, by issue or by field.">
+  <div slot="hero" class="wrap page-head">
+    <h1 class="big">ARCHIVE</h1>
+    <p class="intro">Every issue, every piece, every artwork since {firstYear}. Browse by issue or filter by field.</p>
+  </div>
+
+  <div class="filters-wrap">
+    <div class="wrap filters" role="group" aria-label="Filter by field">
+      <button type="button" class="chip" aria-pressed="true" data-field="">All fields</button>
+      {fields.map((f) => <button type="button" class="chip" aria-pressed="false" data-field={f}>{f}</button>)}
+    </div>
+  </div>
+
+  <section class="wrap issues" data-view="issues" aria-label="Issues">
+    <ul class="issue-grid" role="list">
+      {issues.map((i) => {
+        const n = i.data.number;
+        const rc = reviews.filter((r) => r.data.issue === n).length;
+        const fc = flash.filter((f) => f.data.issue === n).length;
+        return (
+          <li>
+            <a href={issueUrl(n)} class="issue card-link">
+              <div class="cover" style={i.data.cover ? `background-image:url(${i.data.cover})` : undefined}>
+                <div class="cover-top">
+                  <span class="cover-n">{pad(n)}</span>
+                  {n === currentN && <span class="meta meta-xs current">Current</span>}
+                </div>
+                {!i.data.cover && <span class="meta meta-xs cover-label">Cover art{i.data.coverArtist && ` · ${i.data.coverArtist}`}</span>}
+              </div>
+              <div class="issue-row">
+                <span class="issue-name card-title">Issue {pad(n)}</span>
+                <span class="meta season">{i.data.season}</span>
+              </div>
+              <p class="meta meta-sm counts"><span>{rc} {rc === 1 ? 'review' : 'reviews'}</span><span>{fc} flash</span></p>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section class="wrap pieces" data-view="pieces" hidden aria-live="polite">
+    <h2 class="pieces-h"><span data-count></span></h2>
+    <ul class="piece-list" role="list">
+      {pieces.map((p) => (
+        <li data-field={p.field}>
+          <a href={p.href} class="piece card-link">
+            <span class="meta meta-sm piece-n">Issue {pad(p.issue)}</span>
+            <span class="piece-title card-title">{p.title}</span>
+            <span class="meta meta-sm piece-meta"><span class="kind">{p.kind}</span> · {p.min} min · Art {p.artist}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.filters .chip')];
+  const issuesView = document.querySelector<HTMLElement>('[data-view="issues"]')!;
+  const piecesView = document.querySelector<HTMLElement>('[data-view="pieces"]')!;
+  const items = [...piecesView.querySelectorAll<HTMLElement>('li[data-field]')];
+  const count = piecesView.querySelector<HTMLElement>('[data-count]')!;
+
+  function apply(field: string) {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.field === field)));
+    issuesView.hidden = !!field;
+    piecesView.hidden = !field;
+    let shown = 0;
+    items.forEach((li) => { const on = li.dataset.field === field; li.hidden = !on; if (on) shown++; });
+    count.textContent = `${shown} ${shown === 1 ? 'piece' : 'pieces'} in ${field}`;
+    const url = new URL(location.href);
+    field ? url.searchParams.set('field', field) : url.searchParams.delete('field');
+    history.replaceState(null, '', url);
+  }
+  chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.field ?? '')));
+  const initial = new URL(location.href).searchParams.get('field');
+  if (initial && chips.some((c) => c.dataset.field === initial)) apply(initial);
+</script>
+
+<style>
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-block: 64px 44px; }
+  .big { font: 900 clamp(58px, 9vw, 110px)/.88 var(--sans); letter-spacing: -.03em; }
+  .intro { max-width: 360px; font: 400 18px/1.5 var(--serif); color: rgba(255,255,255,.9); }
+
+  .filters-wrap { border-bottom: 1px solid rgba(255,255,255,.12); }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; padding-block: 26px; }
+  .chip { min-height: 44px; font: 600 12px/1 var(--sans); letter-spacing: .04em; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+  .chip:hover { border-color: #fff; }
+  .chip[aria-pressed='true'] { background: #fff; color: var(--ink); border-color: #fff; }
+
+  .issues { padding-block: 44px 72px; }
+  .issue-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 36px; }
+  .issue { display: flex; flex-direction: column; gap: 16px; }
+  .cover { aspect-ratio: 4/3; background: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 10px, rgba(255,255,255,.015) 10px 20px) center/cover; border: 1px solid rgba(255,255,255,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 18px; }
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .cover-n { font: 900 64px/.9 var(--sans); }
+  .current { background: var(--red); padding: 5px 8px; }
+  .cover-label { color: rgba(255,255,255,.65); }
+  .issue-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .issue-name { font: 800 22px var(--sans); }
+  .season { color: rgba(255,255,255,.7); }
+  .counts { display: flex; gap: 14px; color: var(--pink-on-dark); }
+
+  .pieces { padding-block: 40px 80px; }
+  .pieces-h { font: 800 24px/1.2 var(--sans); margin-bottom: 16px; }
+  .piece-list { list-style: none; margin: 0; padding: 0; }
+  .piece { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.12); }
+  .piece-n { color: rgba(255,255,255,.62); }
+  .piece-title { font: 700 22px/1.2 var(--sans); justify-self: start; }
+  .piece-meta { color: rgba(255,255,255,.62); }
+  .kind { color: var(--pink-on-dark); }
+
+  @media (max-width: 1024px) { .issue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    /* 1h */
+    .page-head { padding-block: 34px 26px; }
+    .intro { display: none; }
+    .filters { flex-wrap: nowrap; overflow-x: auto; padding-block: 16px; scrollbar-width: none; }
+    .chip { flex: none; }
+    .issues { padding-block: 8px 40px; }
+    .issue-grid { grid-template-columns: 1fr; gap: 0; }
+    .issue { display: grid; grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 16px; row-gap: 6px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .cover { grid-row: 1 / span 2; aspect-ratio: 3/4; padding: 8px; justify-content: flex-start; }
+    .cover-n { font-size: 22px; }
+    .current, .cover-label { display: none; }
+    .issue-row { flex-direction: column; align-items: flex-start; gap: 6px; align-self: end; }
+    .issue-name { font-size: 18px; }
+    .counts { align-self: start; font-size: 10px; }
+    .piece { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>

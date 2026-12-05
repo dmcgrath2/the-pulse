@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import PulseLine from '../components/PulseLine.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import FlashTile from '../components/FlashTile.astro';
+import { getCurrentIssue, getIssues, getReviews, getFlash, pad, readMinutes, reviewUrl, issueUrl } from '../lib/content';
+
+const issue = await getCurrentIssue();
+const n = issue.data.number;
+const reviews = await getReviews(n);
+const flash = await getFlash(n);
+const featured = reviews.find((r) => r.data.featured) ?? reviews[0];
+const rest = reviews.filter((r) => r !== featured);
+const pastIssues = (await getIssues()).filter((i) => i.data.number !== n).slice(0, 5);
+---
+<Base theme="dark" active="issue">
+  <Fragment slot="hero">
+    {featured ? (
+      <section class="hero wrap" aria-labelledby="feature-title">
+        <div class="hero-text">
+          <p class="meta hero-kicker">
+            <span class="badge-white">Featured review</span>
+            <span>Issue {pad(n)} · {issue.data.season}</span>
+          </p>
+          <h1 id="feature-title" class="hero-title">
+            <a href={reviewUrl(featured)}>{featured.data.title}</a>
+          </h1>
+          <p class="hero-dek">{featured.data.dek}</p>
+          <p class="meta meta-row hero-meta">
+            <span>By {featured.data.author}</span>
+            <span>Art — {featured.data.artist}</span>
+            <span>{readMinutes(featured)} min read</span>
+          </p>
+          <PulseLine class="hero-pulse" />
+        </div>
+        <a href={reviewUrl(featured)} class="hero-art" tabindex="-1" aria-hidden="true">
+          <Art src={featured.data.art} label={`Feature artwork · ${featured.data.artist}`} ratio="4/5" eager class="hero-art-inner" />
+        </a>
+      </section>
+    ) : (
+      <section class="hero wrap"><h1 class="hero-title">Issue {pad(n)} is on its way.</h1></section>
+    )}
+  </Fragment>
+
+  <nav class="jump wrap" aria-label="Jump to section">
+    <a href="#reviews" class="pill pill--solid">Reviews</a>
+    <a href="#flash" class="pill">Flash</a>
+  </nav>
+
+  {rest.length > 0 && (
+    <section id="reviews" class="reviews wrap" aria-labelledby="reviews-h">
+      <div class="section-head reviews-head">
+        <h2 id="reviews-h" class="h-section">Long Reviews</h2>
+        <a href="/reviews/" class="meta link-more">In-depth · 10–20 min · All reviews →</a>
+      </div>
+      <div class="review-grid">
+        {rest.map((r) => <ReviewCard review={r} />)}
+      </div>
+    </section>
+  )}
+
+  {flash.length > 0 && (
+    <section id="flash" class="flash-band" aria-labelledby="flash-h">
+      <div class="wrap">
+        <div class="flash-head">
+          <div class="flash-title">
+            <p class="meta">Quick reads · under 3 min</p>
+            <h2 id="flash-h" class="h-flash">FLASH</h2>
+          </div>
+          <p class="flash-intro">One new study, one finding, one piece of art. The fastest way through this issue.</p>
+        </div>
+        <ul class="flash-grid" role="list">
+          {flash.map((f) => <li><FlashTile flash={f} /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {pastIssues.length > 0 && (
+    <section class="past wrap" aria-labelledby="past-h">
+      <div class="section-head past-head">
+        <h2 id="past-h" class="h-past">Past Issues</h2>
+        <a href="/archive/" class="meta link-more">Full archive →</a>
+      </div>
+      <ul class="past-grid" role="list">
+        {pastIssues.map((i) => (
+          <li>
+            <a href={issueUrl(i.data.number)} class="past-card card-link">
+              <div class="past-cover" style={i.data.cover ? `background-image:url(${i.data.cover})` : undefined}>
+                <span class="past-n">{pad(i.data.number)}</span>
+                {!i.data.cover && <span class="meta meta-xs past-label">Cover art</span>}
+              </div>
+              <p class="past-name"><span class="card-title">Issue {pad(i.data.number)}</span> <span class="dim">· {i.data.season}</span></p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>
+
+<style>
+  /* hero (1a) */
+  .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: end; padding-block: 72px 80px; }
+  .hero-text { display: flex; flex-direction: column; gap: 26px; }
+  .hero-kicker { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; letter-spacing: .1em; }
+  .badge-white { background: #fff; color: var(--red-deep); padding: 5px 9px; border-radius: 3px; }
+  .hero-title { font: 800 clamp(34px, 5.3vw, 68px)/1.0 var(--sans); letter-spacing: -.025em; }
+  .hero-title a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .hero-dek { font: 400 21px/1.5 var(--serif); max-width: 560px; color: rgba(255,255,255,.92); }
+  .hero-meta { color: rgba(255,255,255,.9); }
+  .hero-art :global(.hero-art-inner) { border-radius: 4px; }
+  .hero-art :global(.art--empty) { border-color: rgba(255,255,255,.35); background: repeating-linear-gradient(135deg, rgba(255,255,255,.09) 0 10px, rgba(255,255,255,.02) 10px 20px); color: #fff; font-size: 11px; }
+
+  .jump { display: none; }
+
+  /* long reviews */
+  .reviews { padding-block: 80px 72px; }
+  .reviews-head { border-bottom: 1px solid rgba(255,255,255,.2); padding-bottom: 18px; margin-bottom: 36px; }
+  .h-section { font: 800 40px/1 var(--sans); letter-spacing: -.01em; }
+  .review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+
+  /* flash band */
+  .flash-band { background: linear-gradient(100deg, var(--red-deep) 0%, var(--red) 55%, #9b0c12 100%); padding-block: 64px 70px; }
+  .flash-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 34px; flex-wrap: wrap; }
+  .flash-title { display: flex; flex-direction: column; gap: 10px; }
+  .h-flash { font: 900 64px/.9 var(--sans); letter-spacing: -.02em; }
+  .flash-intro { max-width: 380px; font: 400 17px/1.45 var(--serif); }
+  .flash-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.25); }
+
+  /* past issues */
+  .past { padding-block: 72px; }
+  .past-head { margin-bottom: 30px; }
+  .h-past { font: 800 32px/1 var(--sans); }
+  .past-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+  .past-card { display: flex; flex-direction: column; gap: 12px; }
+  .past-cover { aspect-ratio: 3/4; background: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 9px, rgba(255,255,255,.015) 9px 18px) center/cover; border: 1px solid rgba(255,255,255,.18); display: flex; flex-direction: column; justify-content: space-between; padding: 14px; }
+  .past-n { font: 900 40px/1 var(--sans); }
+  .past-label { color: rgba(255,255,255,.65); }
+  .past-name { font: 600 14px var(--sans); }
+  .dim { font-weight: 500; color: rgba(255,255,255,.62); }
+
+  @media (max-width: 1024px) {
+    .review-grid, .flash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .past-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 760px) {
+    /* 1b: art first, then title */
+    .hero { grid-template-columns: 1fr; gap: 18px; padding-block: 28px 34px; }
+    .hero-art { order: -1; }
+    .hero-text { gap: 18px; }
+    .hero-dek { display: none; }
+    .hero :global(.hero-pulse) { display: none; }
+    .jump { display: flex; gap: 8px; padding-block: 0 18px; border-bottom: 1px solid rgba(255,255,255,.15); }
+    .jump .pill { flex: 1; }
+    .reviews { padding-block: 28px; }
+    .reviews-head { border: 0; margin-bottom: 20px; padding: 0; }
+    .reviews-head .link-more { display: none; }
+    .h-section { font-size: 26px; }
+    .review-grid { grid-template-columns: 1fr; gap: 26px; }
+    .flash-band { padding-block: 30px; background: linear-gradient(160deg, var(--red-deep), var(--red)); }
+    .flash-head { margin-bottom: 18px; }
+    .flash-title { width: 100%; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; }
+    .flash-title .meta { font-size: 10px; }
+    .h-flash { font-size: 40px; }
+    .flash-intro { display: none; }
+    /* horizontal swipe row of flash cards */
+    .flash-grid { display: flex; gap: 12px; background: none; border: 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+    .flash-grid li { flex: none; width: 72%; scroll-snap-align: start; }
+    .flash-grid :global(.flash-tile) { flex-direction: column; align-items: stretch; border: 1px solid rgba(255,255,255,.3); padding: 12px; }
+    .flash-grid :global(.ft-art) { width: 100%; }
+    .past-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

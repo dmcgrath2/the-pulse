@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import FlashTile from '../../components/FlashTile.astro';
+import { getIssues, getReviews, getFlash, pad, formatDate, type Issue } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const issues = await getIssues();
+  return issues.map((issue) => ({ params: { n: pad(issue.data.number) }, props: { issue, isCurrent: issue === issues[0] } }));
+}
+const { issue, isCurrent } = Astro.props as { issue: Issue; isCurrent: boolean };
+const n = issue.data.number;
+const reviews = await getReviews(n);
+const flash = await getFlash(n);
+---
+<Base theme="dark" active={isCurrent ? 'issue' : 'archive'} field="corner" title={`Issue ${pad(n)}, ${issue.data.season}`} image={issue.data.cover}>
+  <div slot="hero" class="wrap page-head">
+    <div>
+      <p class="meta kicker">{issue.data.season} · Published {formatDate(issue.data.published)}{isCurrent && ' · Current issue'}</p>
+      <h1 class="big">ISSUE {pad(n)}</h1>
+    </div>
+    {issue.data.cover && (
+      <figure class="cover">
+        <img src={issue.data.cover} alt={`Cover of Issue ${pad(n)}`} />
+        {issue.data.coverArtist && <figcaption class="meta meta-xs">Cover — {issue.data.coverArtist}</figcaption>}
+      </figure>
+    )}
+  </div>
+
+  {reviews.length > 0 && (
+    <section class="wrap block" aria-labelledby="rh">
+      <div class="section-head head"><h2 id="rh" class="h">Long Reviews</h2><span class="meta link-more">{reviews.length} in this issue</span></div>
+      <div class="grid">{reviews.map((r) => <ReviewCard review={r} />)}</div>
+    </section>
+  )}
+
+  {flash.length > 0 && (
+    <section class="band" aria-labelledby="fh">
+      <div class="wrap">
+        <h2 id="fh" class="h-flash">FLASH</h2>
+        <ul class="fgrid" role="list">{flash.map((f) => <li><FlashTile flash={f} /></li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  {reviews.length + flash.length === 0 && (
+    <p class="wrap empty">Pieces for this issue haven't been added yet.</p>
+  )}
+</Base>
+
+<style>
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-block: 64px 44px; }
+  .kicker { margin-bottom: 18px; color: rgba(255,255,255,.85); }
+  .big { font: 900 clamp(58px, 9vw, 110px)/.88 var(--sans); letter-spacing: -.03em; }
+  .cover { width: min(260px, 100%); display: flex; flex-direction: column; gap: 8px; }
+  .cover img { aspect-ratio: 3/4; object-fit: cover; border: 1px solid rgba(255,255,255,.3); }
+  .block { padding-block: 64px 72px; }
+  .head { border-bottom: 1px solid rgba(255,255,255,.2); padding-bottom: 18px; margin-bottom: 36px; }
+  .h { font: 800 40px/1 var(--sans); letter-spacing: -.01em; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 36px; }
+  .band { background: linear-gradient(100deg, var(--red-deep) 0%, var(--red) 55%, #9b0c12 100%); padding-block: 56px 70px; }
+  .h-flash { font: 900 64px/.9 var(--sans); letter-spacing: -.02em; margin-bottom: 30px; }
+  .fgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.25); }
+  .empty { padding-block: 64px; font: 400 18px/1.5 var(--serif); }
+  @media (max-width: 1024px) { .grid, .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .page-head { padding-block: 34px 26px; }
+    .block { padding-block: 32px; }
+    .h { font-size: 26px; }
+    .grid, .fgrid { grid-template-columns: 1fr; gap: 26px; }
+    .fgrid { gap: 2px; }
+    .h-flash { font-size: 40px; margin-bottom: 18px; }
+    .band { padding-block: 30px; }
+  }
+</style>

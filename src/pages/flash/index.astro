@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import FlashTile from '../../components/FlashTile.astro';
+import { getFlash, getIssues, pad, issueUrl } from '../../lib/content';
+
+const flash = await getFlash();
+const issues = await getIssues();
+const byIssue = issues
+  .map((i) => ({ issue: i, items: flash.filter((f) => f.data.issue === i.data.number) }))
+  .filter((g) => g.items.length);
+---
+<Base theme="dark" active="flash" field="corner" title="Flash" description="One new study, one finding, one piece of art. Under three minutes each.">
+  <div slot="hero" class="wrap page-head">
+    <h1 class="big">FLASH</h1>
+    <p class="intro">One new study, one finding, one piece of art. Each one takes under three minutes.</p>
+  </div>
+
+  <div class="band">
+    {byIssue.map(({ issue, items }) => (
+      <section class="wrap group" aria-labelledby={`i${issue.data.number}`}>
+        <div class="section-head group-head">
+          <h2 id={`i${issue.data.number}`} class="group-h">Issue {pad(issue.data.number)} <span class="season">{issue.data.season}</span></h2>
+          <a href={issueUrl(issue.data.number)} class="meta link-more">Whole issue →</a>
+        </div>
+        <ul class="grid" role="list">{items.map((f) => <li><FlashTile flash={f} /></li>)}</ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-block: 64px 44px; }
+  .big { font: 900 clamp(58px, 9vw, 110px)/.88 var(--sans); letter-spacing: -.03em; }
+  .intro { max-width: 380px; font: 400 18px/1.5 var(--serif); color: rgba(255,255,255,.9); }
+  .band { background: linear-gradient(100deg, var(--red-deep) 0%, var(--red) 55%, #9b0c12 100%); padding-block: 24px 72px; }
+  .group { padding-top: 40px; }
+  .group-head { margin-bottom: 24px; }
+  .group-h { font: 800 32px/1 var(--sans); }
+  .season { font: 500 13px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.85); margin-left: 10px; }
+  .link-more { color: #fff; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.25); }
+  @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .page-head { padding-block: 34px 26px; }
+    .intro { font-size: 16px; }
+    .group-h { font-size: 24px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
