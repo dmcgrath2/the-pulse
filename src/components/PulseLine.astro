@@ -1,5 +1,10 @@
 ---
-/** The ECG trace from the logo, drawn as a dashed line. */
+/**
+ * The ECG trace from the logo, drawn as a flowing dashed line.
+ * It reacts to the reader: it flows faster while the page is scrolling,
+ * and the spike rises when the pointer is over an element marked
+ * data-pulse-excite (the featured title on the home page).
+ */
 interface Props { color?: string; height?: number; class?: string; }
 const { color = '#fff', height = 60, class: cls = '' } = Astro.props;
 ---
@@ -9,7 +14,60 @@ const { color = '#fff', height = 60, class: cls = '' } = Astro.props;
 </svg>
 
 <style>
-  .pulse-line { display: block; width: 100%; }
-  .pulse-line polyline { stroke-dashoffset: 0; animation: trace 2.4s linear infinite; }
+  .pulse-line { display: block; width: 100%; overflow: visible; }
+  .pulse-line polyline {
+    stroke-dashoffset: 0;
+    animation: trace 2.4s linear infinite;
+    /* spike grows from the baseline (y = 40 of 60) */
+    transform-box: view-box; transform-origin: 50% 66.67%;
+    transition: transform .55s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .pulse-line.is-live polyline { animation: none; }
+  .pulse-line.is-excited polyline { transform: scaleY(1.45); }
   @keyframes trace { to { stroke-dashoffset: -48; } }
 </style>
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const svg of document.querySelectorAll<SVGSVGElement>('.pulse-line')) {
+      const line = svg.querySelector('polyline');
+      if (!line) continue;
+      svg.classList.add('is-live'); // hand the flow over from CSS to this script
+
+      const BASE = 20;                 // dash units per second at rest (same pace as before)
+      let offset = 0, boost = 0, last = performance.now(), lastY = scrollY, excited = false;
+
+      addEventListener('scroll', () => {
+        const dy = Math.abs(scrollY - lastY);
+        lastY = scrollY;
+        boost = Math.min(boost + dy * 0.9, 160); // scrolling quickens the beat, capped
+      }, { passive: true });
+
+      let onScreen = true, raf = 0;
+      const tick = (now: number) => {
+        raf = 0;
+        if (!onScreen) return;            // rest while scrolled out of view
+        const dt = Math.min((now - last) / 1000, 0.1);
+        last = now;
+        boost *= Math.exp(-dt * 2.2);            // settles back over about a second
+        const speed = BASE + boost + (excited ? 25 : 0);
+        offset = (offset - speed * dt) % 48;
+        line.style.strokeDashoffset = String(offset);
+        raf = requestAnimationFrame(tick);
+      };
+      new IntersectionObserver(([e]) => {
+        onScreen = e.isIntersecting;
+        if (onScreen && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+      }).observe(svg);
+
+      for (const el of document.querySelectorAll<HTMLElement>('[data-pulse-excite]')) {
+        const on = () => { excited = true; svg.classList.add('is-excited'); };
+        const off = () => { excited = false; svg.classList.remove('is-excited'); };
+        el.addEventListener('pointerenter', on);
+        el.addEventListener('pointerleave', off);
+        el.addEventListener('focusin', on);
+        el.addEventListener('focusout', off);
+      }
+    }
+  }
+</script>

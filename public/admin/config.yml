@@ -45,7 +45,7 @@ collections:
       - { label: Publish date, name: published, widget: datetime, default: "{{now}}", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: Key findings, name: keyFindings, widget: list, required: false, field: { label: Finding, name: finding, widget: text } }
       - { label: Text, name: body, widget: markdown, hint: "Start each section with a Heading 2. Sections are numbered automatically and listed beside the article." }
-      - { label: References, name: references, widget: list, required: false, field: { label: Reference, name: reference, widget: string }, hint: "One citation per item. Wrap the journal name in *asterisks* for italics." }
+      - { label: References, name: references, widget: list, required: false, field: { label: Reference, name: reference, widget: string }, hint: "One citation per item. Wrap the journal name in *asterisks* for italics. To cite one in the article, type its number in brackets, like [1] or [2]: readers can hover it to see the reference." }
       - { label: Read time in minutes, name: readMinutes, widget: number, value_type: int, required: false, hint: "Leave empty to calculate it from the text" }
       - { label: Hide from the site (draft), name: draft, widget: boolean, default: false }
 

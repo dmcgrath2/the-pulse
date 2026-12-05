@@ -22,7 +22,7 @@ const pastIssues = (await getIssues()).filter((i) => i.data.number !== n).slice(
           <p class="meta hero-kicker">
             <span>Issue {pad(n)} · {issue.data.season}</span>
           </p>
-          <h1 id="feature-title" class="hero-title">
+          <h1 id="feature-title" class="hero-title" data-pulse-excite>
             <a href={reviewUrl(featured)}>{featured.data.title}</a>
           </h1>
           <p class="hero-dek">{featured.data.dek}</p>

@@ -21,7 +21,7 @@ references:
   - "Author B, et al. Title of reviewed study. *Journal*. 2025;00:000–000."
 ---
 
-When patients on semaglutide began telling their doctors they'd stopped wanting a drink after work, the reports were anecdotal. Two years later, they are the basis of more than a dozen registered clinical trials.
+When patients on semaglutide began telling their doctors they'd stopped wanting a drink after work, the reports were anecdotal. Two years later, they are the basis of more than a dozen registered clinical trials [1].
 
 GLP-1 receptor agonists mimic a hormone released by the gut after a meal. But receptors for that hormone also sit in the ventral tegmental area and nucleus accumbens — the same circuitry implicated in nearly every form of addiction.
 
@@ -31,7 +31,7 @@ The first GLP-1 drugs were approved to help people with type 2 diabetes release 
 
 ## Rewards, rewired
 
-In rodent models, GLP-1 agonists reduced dopamine release in response to alcohol, nicotine and cocaine. Early human imaging data point the same direction, though sample sizes remain small.
+In rodent models, GLP-1 agonists reduced dopamine release in response to alcohol, nicotine and cocaine. Early human imaging data point the same direction, though sample sizes remain small [2].
 
 > The question is no longer whether the gut talks to the brain's reward system — it's how loudly.
 

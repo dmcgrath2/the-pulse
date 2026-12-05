@@ -77,7 +77,7 @@ const yr = (y?: string) => (y ? ` ’${y}` : '');
           <section class="refs" aria-labelledby="references">
             <h2 id="references" class="meta meta-sm refs-h">References</h2>
             <ol>
-              {d.references.map((r) => <li set:html={r.replace(/\*(.+?)\*/g, '<i>$1</i>')} />)}
+              {d.references.map((r, i) => <li id={`ref-${i + 1}`} set:html={r.replace(/\*(.+?)\*/g, '<i>$1</i>')} />)}
             </ol>
           </section>
         )}
@@ -190,9 +190,97 @@ const yr = (y?: string) => (y ? ` ’${y}` : '');
   list?.addEventListener('click', (e) => {
     if ((e.target as HTMLElement).closest('a')) { btn?.setAttribute('aria-expanded', 'false'); list.hidden = true; }
   });
+  // Citations: "[1]" in the text becomes a small number. Hover or focus shows
+  // the reference in a card; a click jumps to the list. On touch, the first
+  // tap shows the card and a second tap jumps.
+  const refItems = [...document.querySelectorAll<HTMLLIElement>('.refs li[id^="ref-"]')];
+  const prose = document.querySelector<HTMLElement>('.prose');
+  if (refItems.length && prose) {
+    const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement?.closest('a, code, pre') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    const texts: Text[] = [];
+    while (walker.nextNode()) if (/\[\d{1,2}\]/.test(walker.currentNode.nodeValue ?? '')) texts.push(walker.currentNode as Text);
+    for (const t of texts) {
+      const frag = document.createDocumentFragment();
+      let rest = t.nodeValue ?? '';
+      for (let m = rest.match(/\s?\[(\d{1,2})\]/); m && m.index !== undefined; m = rest.match(/\s?\[(\d{1,2})\]/)) {
+        const n = Number(m[1]);
+        frag.append(rest.slice(0, m.index));
+        if (n >= 1 && n <= refItems.length) {
+          const sup = document.createElement('sup');
+          const a = document.createElement('a');
+          a.className = 'cite'; a.href = `#ref-${n}`; a.textContent = String(n);
+          a.setAttribute('aria-label', `Reference ${n}`);
+          sup.append(a); frag.append(sup);
+        } else frag.append(m[0]);
+        rest = rest.slice(m.index + m[0].length);
+      }
+      frag.append(rest);
+      t.replaceWith(frag);
+    }
+
+    const card = document.createElement('div');
+    card.className = 'cite-card'; card.setAttribute('role', 'tooltip'); card.id = 'cite-card';
+    document.body.append(card);
+    let openFor: HTMLAnchorElement | null = null, hideTimer = 0, lastPointer = 'mouse';
+
+    const show = (a: HTMLAnchorElement) => {
+      clearTimeout(hideTimer);
+      const li = document.querySelector(a.hash);
+      if (!li) return;
+      card.innerHTML = `<span class="cite-n">${a.textContent}</span><span class="cite-text">${li.innerHTML}</span>`;
+      a.setAttribute('aria-describedby', 'cite-card');
+      card.classList.add('is-open');
+      const r = a.getBoundingClientRect(), w = Math.min(340, innerWidth - 32);
+      card.style.width = `${w}px`;
+      const left = Math.min(Math.max(16, r.left + r.width / 2 - w / 2), innerWidth - w - 16);
+      const below = r.top < card.offsetHeight + 24;
+      card.style.left = `${left}px`;
+      card.style.top = `${below ? r.bottom + 10 : r.top - card.offsetHeight - 10}px`;
+      card.dataset.side = below ? 'below' : 'above';
+      openFor = a;
+    };
+    const hide = () => {
+      card.classList.remove('is-open');
+      openFor?.removeAttribute('aria-describedby');
+      openFor = null;
+    };
+
+    for (const a of prose.querySelectorAll<HTMLAnchorElement>('a.cite')) {
+      a.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; });
+      a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(a); });
+      a.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hideTimer = window.setTimeout(hide, 120); });
+      a.addEventListener('focus', () => show(a));
+      a.addEventListener('blur', hide);
+      a.addEventListener('click', (e) => {
+        if (lastPointer !== 'mouse' && openFor !== a) { e.preventDefault(); show(a); }
+        else hide();
+      });
+    }
+    addEventListener('scroll', hide, { passive: true });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+    document.addEventListener('pointerdown', (e) => { if (!(e.target as Element).closest?.('a.cite')) hide(); });
+  }
 </script>
 
 <style>
+  /* Citation numbers and their preview card */
+  :global(.prose sup) { line-height: 0; }
+  :global(.prose a.cite) { font: 600 .68em var(--sans); color: var(--red-text); text-decoration: none; padding: 0 .15em; margin-left: .05em; border-radius: 2px; }
+  :global(.prose a.cite:hover), :global(.prose a.cite:focus-visible) { color: #fff; background: var(--red); }
+  :global(.cite-card) {
+    position: fixed; z-index: 50; display: flex; gap: 12px; padding: 14px 16px 15px;
+    background: #fff; color: var(--ink-soft); border-top: 2px solid var(--red); border-radius: 3px;
+    box-shadow: 0 12px 32px -12px rgba(40, 10, 10, .35), 0 0 0 1px rgba(40, 10, 10, .06);
+    font: 400 14px/1.45 var(--serif);
+    opacity: 0; transform: translateY(4px); pointer-events: none;
+    transition: opacity .16s ease, transform .2s cubic-bezier(.2, .8, .2, 1);
+  }
+  :global(.cite-card[data-side="below"]) { transform: translateY(-4px); }
+  :global(.cite-card.is-open) { opacity: 1; transform: none; }
+  :global(.cite-n) { flex: none; font: 700 13px/1.45 var(--sans); color: var(--red); }
+
   .progress { position: sticky; top: 0; z-index: 20; height: 3px; background: #e6dcd6; }
   .progress-bar { display: block; height: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; }
 
