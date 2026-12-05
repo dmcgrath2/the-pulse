@@ -122,12 +122,13 @@ const pastIssues = (await getIssues()).filter((i) => i.data.number !== n).slice(
   .review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
 
   /* flash band */
-  .flash-band { background: linear-gradient(100deg, var(--red-deep) 0%, var(--red) 55%, #9b0c12 100%); padding-block: 64px 70px; }
+  .flash-band { background: var(--paper); color: var(--ink-soft); border-top: 4px solid var(--red); padding-block: 64px 70px; }
+  .flash-title .meta { color: var(--red-text); }
   .flash-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 34px; flex-wrap: wrap; }
   .flash-title { display: flex; flex-direction: column; gap: 10px; }
-  .h-flash { font: 900 64px/.9 var(--sans); letter-spacing: -.02em; }
-  .flash-intro { max-width: 380px; font: 400 17px/1.45 var(--serif); }
-  .flash-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.25); }
+  .h-flash { font: 900 64px/.9 var(--sans); letter-spacing: -.02em; color: var(--red); }
+  .flash-intro { max-width: 380px; font: 400 17px/1.45 var(--serif); color: var(--paper-muted); }
+  .flash-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--paper-line); border: 1px solid var(--paper-line); }
 
   /* past issues */
   .past { padding-block: 72px; }
@@ -160,7 +161,7 @@ const pastIssues = (await getIssues()).filter((i) => i.data.number !== n).slice(
     .reviews-head .link-more { display: none; }
     .h-section { font-size: 26px; }
     .review-grid { grid-template-columns: 1fr; gap: 26px; }
-    .flash-band { padding-block: 30px; background: linear-gradient(160deg, var(--red-deep), var(--red)); }
+    .flash-band { padding-block: 30px; }
     .flash-head { margin-bottom: 18px; }
     .flash-title { width: 100%; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; }
     .flash-title .meta { font-size: 10px; }
@@ -169,7 +170,7 @@ const pastIssues = (await getIssues()).filter((i) => i.data.number !== n).slice(
     /* horizontal swipe row of flash cards */
     .flash-grid { display: flex; gap: 12px; background: none; border: 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
     .flash-grid li { flex: none; width: 72%; scroll-snap-align: start; }
-    .flash-grid :global(.flash-tile) { flex-direction: column; align-items: stretch; border: 1px solid rgba(255,255,255,.3); padding: 12px; }
+    .flash-grid :global(.flash-tile) { flex-direction: column; align-items: stretch; border: 1px solid var(--paper-line); padding: 12px; }
     .flash-grid :global(.ft-art) { width: 100%; }
     .past-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

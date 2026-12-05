@@ -27,7 +27,7 @@ const next = i < set.length - 1 ? set[i + 1] : undefined;
     </ol>
 
     <div class="art-side">
-      <Art src={d.art} alt="" label={`Flash artwork · ${d.artist}`} ratio="1/1" tone="red" eager class="flash-art" />
+      <Art src={d.art} alt="" label={`Flash artwork · ${d.artist}`} ratio="1/1" tone="paper" eager class="flash-art" />
     </div>
 
     <div class="text-side">
@@ -70,9 +70,9 @@ const next = i < set.length - 1 ? set[i + 1] : undefined;
 <style>
   .flash { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 640px; }
   .steps { display: none; }
-  .art-side { background: linear-gradient(160deg, var(--red), var(--red-darkest)); padding: 40px; display: flex; align-items: center; }
+  .art-side { background: #fff; border-right: 1px solid var(--paper-line); padding: 40px; display: flex; align-items: center; }
   .art-side :global(.flash-art) { width: 100%; }
-  .art-side :global(.art--empty) { border-color: rgba(255,255,255,.45); background: repeating-linear-gradient(135deg, rgba(255,255,255,.12) 0 12px, rgba(255,255,255,.03) 12px 24px); font-size: 11px; }
+  .art-side :global(.art--empty) { font-size: 11px; }
 
   .text-side { padding: 56px 64px; display: flex; flex-direction: column; gap: 22px; max-width: 720px; }
   .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -103,7 +103,7 @@ const next = i < set.length - 1 ? set[i + 1] : undefined;
     .step { display: block; height: 3px; background: #dccfc8; position: relative; }
     .step::after { content: ''; position: absolute; inset: -10px 0; }
     .step.done { background: var(--red); }
-    .art-side { margin: 14px var(--gutter) 0; padding: 14px; }
+    .art-side { margin: 14px var(--gutter) 0; padding: 0; border: 0; background: none; }
     .art-side :global(.art--empty) { font-size: 9px; }
     .text-side { padding: 18px var(--gutter) 32px; gap: 14px; }
     .top, .f-field { display: none; }
