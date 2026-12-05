@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Art from '../../components/Art.astro';
 import '../../styles/prose.css';
-import { getFlash, readMinutes, flashUrl, pad } from '../../lib/content';
+import { getFlash, flashUrl, pad } from '../../lib/content';
 
 export async function getStaticPaths() {
   const all = await getFlash();
@@ -33,10 +33,10 @@ const next = i < set.length - 1 ? set[i + 1] : undefined;
     <div class="text-side">
       <div class="top">
         <span class="word" aria-hidden="true">FLASH</span>
-        <p class="meta counter"><span class="dot" aria-hidden="true"></span>{readMinutes(flash)} min read · {pad(i + 1)} / {pad(set.length)}</p>
+        <p class="meta counter"><span class="dot" aria-hidden="true"></span>{pad(i + 1)} / {pad(set.length)}</p>
       </div>
       <p class="meta f-field">{d.field}</p>
-      <p class="meta mrow"><span class="mrow-field">Flash · {d.field}</span><span>{readMinutes(flash)} min · {pad(i + 1)} / {pad(set.length)}</span></p>
+      <p class="meta mrow"><span class="mrow-field">{d.field}</span><span>{pad(i + 1)} / {pad(set.length)}</span></p>
       <h1 class="title">{d.title}</h1>
       <p class="meta byline">By {d.author} · Art — {d.artist}</p>
       <div class="finding">

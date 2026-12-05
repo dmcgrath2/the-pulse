@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import '../../styles/prose.css';
 import Art from '../../components/Art.astro';
-import { getReviews, getFlash, readMinutes, reviewUrl, flashUrl, formatDate, pad } from '../../lib/content';
+import { getReviews, getFlash, reviewUrl, flashUrl, formatDate, pad } from '../../lib/content';
 
 export async function getStaticPaths() {
   const reviews = await getReviews();
@@ -29,9 +29,7 @@ const yr = (y?: string) => (y ? ` ’${y}` : '');
     <header class="head wrap">
       <Art src={d.art} alt={d.artCaption ?? ''} label={`Lead artwork · ${d.artist}`} ratio="4/3" tone="paper" eager class="art-mobile" />
       <p class="meta chips">
-        <span class="chip chip--dark">Long review</span>
         <span class="chip">{d.field}</span>
-        {d.topics.map((t) => <span class="chip chip--extra">{t}</span>)}
       </p>
       <h1 class="title">{d.title}</h1>
       <p class="dek">{d.dek}</p>
@@ -41,7 +39,6 @@ const yr = (y?: string) => (y ? ` ’${y}` : '');
       <p class="meta byline">
         <span>By <b>{d.author}</b>{yr(d.authorYear)}</span>
         <span>Art — <b>{d.artist}</b>{yr(d.artistYear)}</span>
-        <span>{readMinutes(review)} min read</span>
         <span>{formatDate(d.published)}</span>
       </p>
       <figure class="lead">
@@ -106,13 +103,13 @@ const yr = (y?: string) => (y ? ` ’${y}` : '');
         <p class="next-h">Next in<br />Issue {pad(d.issue)}</p>
         {nextReview && (
           <a href={reviewUrl(nextReview)} class="next-item card-link">
-            <span class="meta meta-sm next-tag">{nextReview.data.field} · {readMinutes(nextReview)} min</span>
+            <span class="meta meta-sm next-tag">{nextReview.data.field}</span>
             <span class="next-title card-title">{nextReview.data.title}</span>
           </a>
         )}
         {firstFlash && (
           <a href={flashUrl(firstFlash)} class="next-item card-link">
-            <span class="meta meta-sm next-tag">Flash · {firstFlash.data.field} · {readMinutes(firstFlash)} min</span>
+            <span class="meta meta-sm next-tag">Flash</span>
             <span class="next-title card-title">{firstFlash.data.title}</span>
           </a>
         )}
@@ -122,18 +119,43 @@ const yr = (y?: string) => (y ? ` ’${y}` : '');
 </Base>
 
 <script>
-  // Reading progress bar
+  // Reading progress bar. A spring eases the bar toward the scroll position
+  // (stiffness 200, damping 50, the same feel as Motion's useSpring).
   const bar = document.querySelector<HTMLElement>('.progress-bar');
   const article = document.querySelector<HTMLElement>('.prose');
-  const update = () => {
-    if (!bar || !article) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let target = 0, value = 0, velocity = 0, last = 0, running = false;
+  const measure = () => {
+    if (!article) return 0;
     const r = article.getBoundingClientRect();
     const total = r.height - innerHeight * 0.6;
-    const pct = Math.min(1, Math.max(0, -r.top / Math.max(total, 1)));
-    bar.style.transform = `scaleX(${pct})`;
+    return Math.min(1, Math.max(0, -r.top / Math.max(total, 1)));
+  };
+  const draw = () => { if (bar) bar.style.transform = `scaleX(${value})`; };
+  const step = (now: number) => {
+    let dt = Math.min((now - last) / 1000, 0.064);
+    last = now;
+    while (dt > 0) {                     // small fixed steps keep the spring stable
+      const h = Math.min(dt, 1 / 240);
+      velocity += (200 * (target - value) - 50 * velocity) * h;
+      value += velocity * h;
+      dt -= h;
+    }
+    if (Math.abs(target - value) < 0.001 && Math.abs(velocity) < 0.001) {
+      value = target; velocity = 0; running = false;
+    }
+    draw();
+    if (running) requestAnimationFrame(step);
+  };
+  const update = () => {
+    target = measure();
+    if (calm) { value = target; draw(); return; }
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
   };
   addEventListener('scroll', update, { passive: true });
-  update();
+  addEventListener('resize', update);
+  value = target = measure();
+  draw();
 
   // Highlight the current section in the contents lists
   const heads = [...document.querySelectorAll<HTMLElement>('.prose h2[id]')];
@@ -178,7 +200,6 @@ const yr = (y?: string) => (y ? ` ’${y}` : '');
   .head > * { max-width: 920px; }
   .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; letter-spacing: .1em; }
   .chip { border: 1px solid var(--red); color: var(--red-text); padding: 4px 9px; border-radius: 3px; }
-  .chip--dark { background: var(--ink-soft); border-color: var(--ink-soft); color: #fff; }
   .title { font: 800 clamp(32px, 5vw, 64px)/1.02 var(--sans); letter-spacing: -.025em; margin-bottom: 22px; }
   .dek { font: 400 clamp(19px, 2vw, 24px)/1.45 var(--serif); color: var(--paper-muted); max-width: 820px; }
   .head :global(.art-mobile) { display: none; }
@@ -226,7 +247,6 @@ const yr = (y?: string) => (y ? ` ’${y}` : '');
     .head :global(.art-mobile) { display: flex; border-radius: 0; border-width: 0 0 1px; margin-bottom: 24px; }
     .head > :not(:global(.art-mobile)) { padding-inline: var(--gutter); }
     .chips { font-size: 10px; margin-bottom: 16px; }
-    .chip--extra { display: none; }
     .title { margin-bottom: 14px; }
     .dek { font-size: 18px; }
     .byline { margin-top: 20px; flex-direction: column; gap: 4px; padding-block: 12px; font-size: 11px; }

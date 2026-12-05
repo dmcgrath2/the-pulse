@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ReviewCard from '../../components/ReviewCard.astro';
 import FlashTile from '../../components/FlashTile.astro';
-import { getIssues, getReviews, getFlash, pad, formatDate, type Issue } from '../../lib/content';
+import { getIssues, getReviews, getFlash, pad, type Issue } from '../../lib/content';
 
 export async function getStaticPaths() {
   const issues = await getIssues();
@@ -16,7 +16,7 @@ const flash = await getFlash(n);
 <Base theme="dark" active={isCurrent ? 'issue' : 'archive'} field="corner" title={`Issue ${pad(n)}, ${issue.data.season}`} image={issue.data.cover}>
   <div slot="hero" class="wrap page-head">
     <div>
-      <p class="meta kicker">{issue.data.season} · Published {formatDate(issue.data.published)}{isCurrent && ' · Current issue'}</p>
+      <p class="meta kicker">{issue.data.season}</p>
       <h1 class="big">ISSUE {pad(n)}</h1>
     </div>
     {issue.data.cover && (

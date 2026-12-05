@@ -134,3 +134,9 @@ body.theme-paper { background: var(--paper); color: var(--ink-soft); }
 .card-link:hover .card-title, .card-link:focus-visible .card-title { background-size: 100% 2px; }
 .card-link .art img { transition: transform .4s ease; }
 .card-link:hover .art img { transform: scale(1.03); }
+
+/* Quiet hover touch on cards: art leans in slightly; placeholders brighten their frame */
+.card-link .art img { transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.card-link:hover .art img, .card-link:focus-visible .art img { transform: scale(1.03); }
+.card-link .art--empty { transition: border-color .25s ease, filter .25s ease; }
+.card-link:hover .art--empty, .card-link:focus-visible .art--empty { filter: brightness(1.25); }

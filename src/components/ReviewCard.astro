@@ -1,18 +1,18 @@
 ---
 import Art from './Art.astro';
-import { readMinutes, reviewUrl, type Review } from '../lib/content';
+import { reviewUrl, type Review } from '../lib/content';
 interface Props { review: Review; }
 const { review } = Astro.props;
 const d = review.data;
 ---
 <article class="review-card">
   <a href={reviewUrl(review)} class="card-link">
-    <Art src={d.art} label={`Artwork · ${d.artist}`} ratio="4/3" class="rc-art" />
+    <Art src={d.art} label="" ratio="4/3" class="rc-art" />
     <div class="rc-body">
-      <p class="meta meta-sm rc-tags"><span class="tag">{d.field}</span><span class="dim">{readMinutes(review)} min read</span></p>
+      <p class="meta meta-sm rc-tags"><span class="tag">{d.field}</span></p>
       <h3 class="rc-title"><span class="card-title">{d.title}</span></h3>
       <p class="rc-dek">{d.dek}</p>
-      <p class="meta meta-sm dim2">By {d.author} · Art {d.artist}</p>
+      <p class="meta meta-sm dim2">By {d.author}</p>
     </div>
   </a>
 </article>

@@ -4,7 +4,7 @@ import Art from '../components/Art.astro';
 import PulseLine from '../components/PulseLine.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import FlashTile from '../components/FlashTile.astro';
-import { getCurrentIssue, getIssues, getReviews, getFlash, pad, readMinutes, reviewUrl, issueUrl } from '../lib/content';
+import { getCurrentIssue, getIssues, getReviews, getFlash, pad, reviewUrl, issueUrl } from '../lib/content';
 
 const issue = await getCurrentIssue();
 const n = issue.data.number;
@@ -20,18 +20,13 @@ const pastIssues = (await getIssues()).filter((i) => i.data.number !== n).slice(
       <section class="hero wrap" aria-labelledby="feature-title">
         <div class="hero-text">
           <p class="meta hero-kicker">
-            <span class="badge-white">Featured review</span>
             <span>Issue {pad(n)} · {issue.data.season}</span>
           </p>
           <h1 id="feature-title" class="hero-title">
             <a href={reviewUrl(featured)}>{featured.data.title}</a>
           </h1>
           <p class="hero-dek">{featured.data.dek}</p>
-          <p class="meta meta-row hero-meta">
-            <span>By {featured.data.author}</span>
-            <span>Art — {featured.data.artist}</span>
-            <span>{readMinutes(featured)} min read</span>
-          </p>
+          <p class="meta hero-meta">By {featured.data.author}</p>
           <PulseLine class="hero-pulse" />
         </div>
         <a href={reviewUrl(featured)} class="hero-art" tabindex="-1" aria-hidden="true">
@@ -52,7 +47,7 @@ const pastIssues = (await getIssues()).filter((i) => i.data.number !== n).slice(
     <section id="reviews" class="reviews wrap" aria-labelledby="reviews-h">
       <div class="section-head reviews-head">
         <h2 id="reviews-h" class="h-section">Long Reviews</h2>
-        <a href="/reviews/" class="meta link-more">In-depth · 10–20 min · All reviews →</a>
+        <a href="/reviews/" class="meta link-more">All reviews</a>
       </div>
       <div class="review-grid">
         {rest.map((r) => <ReviewCard review={r} />)}
@@ -65,7 +60,6 @@ const pastIssues = (await getIssues()).filter((i) => i.data.number !== n).slice(
       <div class="wrap">
         <div class="flash-head">
           <div class="flash-title">
-            <p class="meta">Quick reads · under 3 min</p>
             <h2 id="flash-h" class="h-flash">FLASH</h2>
           </div>
           <p class="flash-intro">One new study, one finding, one piece of art. The fastest way through this issue.</p>
@@ -81,7 +75,7 @@ const pastIssues = (await getIssues()).filter((i) => i.data.number !== n).slice(
     <section class="past wrap" aria-labelledby="past-h">
       <div class="section-head past-head">
         <h2 id="past-h" class="h-past">Past Issues</h2>
-        <a href="/archive/" class="meta link-more">Full archive →</a>
+        <a href="/archive/" class="meta link-more">Full archive</a>
       </div>
       <ul class="past-grid" role="list">
         {pastIssues.map((i) => (
@@ -89,7 +83,6 @@ const pastIssues = (await getIssues()).filter((i) => i.data.number !== n).slice(
             <a href={issueUrl(i.data.number)} class="past-card card-link">
               <div class="past-cover" style={i.data.cover ? `background-image:url(${i.data.cover})` : undefined}>
                 <span class="past-n">{pad(i.data.number)}</span>
-                {!i.data.cover && <span class="meta meta-xs past-label">Cover art</span>}
               </div>
               <p class="past-name"><span class="card-title">Issue {pad(i.data.number)}</span> <span class="dim">· {i.data.season}</span></p>
             </a>
@@ -105,7 +98,6 @@ const pastIssues = (await getIssues()).filter((i) => i.data.number !== n).slice(
   .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: end; padding-block: 72px 80px; }
   .hero-text { display: flex; flex-direction: column; gap: 26px; }
   .hero-kicker { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; letter-spacing: .1em; }
-  .badge-white { background: #fff; color: var(--red-deep); padding: 5px 9px; border-radius: 3px; }
   .hero-title { font: 800 clamp(34px, 5.3vw, 68px)/1.0 var(--sans); letter-spacing: -.025em; }
   .hero-title a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
   .hero-dek { font: 400 21px/1.5 var(--serif); max-width: 560px; color: rgba(255,255,255,.92); }
