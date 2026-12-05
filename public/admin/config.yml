@@ -13,7 +13,7 @@ local_backend: true
 # Turn this on if you want a "Drafts → In review → Ready" board before anything goes live.
 # publish_mode: editorial_workflow
 
-site_url: https://thepulse-vassar.netlify.app
+site_url: https://the-pulse-vc.netlify.app
 logo_url: /brand/pulse-wordmark-admin.png
 media_folder: public/uploads
 public_folder: /uploads
