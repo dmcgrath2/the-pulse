@@ -5,6 +5,8 @@ backend:
   name: github
   repo: dmcgrath2/the-pulse
   branch: main
+  # Limits the editor's GitHub login to public repositories. Only valid once the repo is public.
+  auth_scope: public_repo
 
 # Lets you try the editor on your own computer: run `npm run cms` and `npm run dev`,
 # then open http://localhost:4321/admin/
