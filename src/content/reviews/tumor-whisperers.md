@@ -1,17 +1,20 @@
 ---
 title: "Tumor Whisperers: Liquid Biopsies and the Race to Catch Cancer Early"
-dek: "Blood tests that spot circulating tumor DNA are moving from lab to clinic. How good are they, really?"
-issue: 6
+dek: Blood tests that spot circulating tumor DNA are moving from lab to clinic.
+  How good are they, really?
+issue: 1
 field: Oncology
+featured: false
 author: Priya Natarajan
 artist: Sam Cole
 published: 2026-09-18
-readMinutes: 18
 keyFindings:
   - Placeholder finding one. Replace with the review's first key point.
   - Placeholder finding two.
 references:
-  - "Author A, et al. Title of reviewed study. *Journal*. 2026;00:000–000."
+  - Author A, et al. Title of reviewed study. *Journal*. 2026;00:000–000.
+readMinutes: 18
+draft: false
 ---
 
 This is placeholder text for the review. Replace it with the real piece in the editor at /admin.
