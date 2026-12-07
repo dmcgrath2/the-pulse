@@ -1,29 +1,23 @@
 ---
-title: "Microbes on the Mind: The Gut–Brain Axis in Parkinson's"
-dek: "Could the disease begin in the intestine, decades before the first tremor?"
-issue: 6
-field: Neurology
-author: Ana Reyes
-artist: Mira Holt
-published: 2026-09-18
-readMinutes: 16
+title: "Audible in the Operating Room: Why Surgeons Are Benching the Hamstring
+  for the Quadriceps Tendon"
+dek: Backed by stronger biomechanics, predictable thickness, and dramatically
+  lower re-tear rates in young and growing athletes, the all-soft-tissue
+  quadriceps tendon autograft is rapidly replacing the traditional hamstring
+  graft as sports medicine's preferred choice for ACL reconstruction.
+issue: 1
+field: Orthopedics
+featured: true
+author: Gavin Arcuri
+authorYear: "2027"
+artist: Chelsea Adams
+published: 2026-12-13
 keyFindings:
-  - Placeholder finding one. Replace with the review's first key point.
-  - Placeholder finding two.
+  - Soft tissue ACL reconstruction graft preferences have changed drastically
+  - Quadriceps tendon now favored over quadrupled hamstring autograft
 references:
-  - "Author A, et al. Title of reviewed study. *Journal*. 2026;00:000–000."
+  - x
+readMinutes: 6
+draft: false
 ---
-
-This is placeholder text for the review. Replace it with the real piece in the editor at /admin.
-
-## Background
-
-Each section starts with a heading like this one. Headings appear in the contents list beside the article automatically.
-
-## What the research shows
-
-Write the body here. Paragraphs are separated by a blank line.
-
-## Open questions
-
-Close with what is still unknown.
+xxx
