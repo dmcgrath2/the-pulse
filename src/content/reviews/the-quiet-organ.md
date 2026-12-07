@@ -1,24 +1,29 @@
 ---
 title: "The Quiet Organ: What GLP-1 Drugs Are Teaching Us About Addiction"
-dek: Semaglutide was built for blood sugar. A wave of new trials suggests it may be quieting the brain's reward circuitry too.
-issue: 6
+dek: Semaglutide was built for blood sugar. A wave of new trials suggests it may
+  be quieting the brain's reward circuitry too.
+issue: 1
 field: Neuro-Endocrinology
-topics: [Addiction]
+topics:
+  - Addiction
+featured: false
 author: Maya Okafor
 authorYear: "27"
 artist: Lena Ruiz
 artistYear: "28"
 artCaption: Lena Ruiz, "Satiety," gouache
 published: 2026-09-18
-featured: true
-readMinutes: 14
 keyFindings:
-  - GLP-1 receptors sit in the brain's core reward circuitry, not just the gut and pancreas.
-  - Early trials show reduced alcohol intake, but most participants were recruited for obesity.
+  - GLP-1 receptors sit in the brain's core reward circuitry, not just the gut
+    and pancreas.
+  - Early trials show reduced alcohol intake, but most participants were
+    recruited for obesity.
   - Dedicated addiction trials are underway; results expected 2027–28.
 references:
-  - "Author A, et al. Title of reviewed study. *Journal*. 2026;00:000–000."
-  - "Author B, et al. Title of reviewed study. *Journal*. 2025;00:000–000."
+  - Author A, et al. Title of reviewed study. *Journal*. 2026;00:000–000.
+  - Author B, et al. Title of reviewed study. *Journal*. 2025;00:000–000.
+readMinutes: 14
+draft: false
 ---
 
 When patients on semaglutide began telling their doctors they'd stopped wanting a drink after work, the reports were anecdotal. Two years later, they are the basis of more than a dozen registered clinical trials [1].
