@@ -1,17 +1,20 @@
 ---
 title: "Rewiring the Rhythm: Gene Editing for Inherited Arrhythmias"
-dek: "CRISPR-based therapies aim to correct faulty ion channels before a first cardiac event."
-issue: 6
+dek: CRISPR-based therapies aim to correct faulty ion channels before a first
+  cardiac event.
+issue: 1
 field: Cardiology
+featured: false
 author: Eli Brandt
 artist: June Park
 published: 2026-09-18
-readMinutes: 12
 keyFindings:
   - Placeholder finding one. Replace with the review's first key point.
   - Placeholder finding two.
 references:
-  - "Author A, et al. Title of reviewed study. *Journal*. 2026;00:000–000."
+  - Author A, et al. Title of reviewed study. *Journal*. 2026;00:000–000.
+readMinutes: 12
+draft: false
 ---
 
 This is placeholder text for the review. Replace it with the real piece in the editor at /admin.
