@@ -1,11 +1,13 @@
 ---
-title: "Rewiring the Rhythm: Gene Editing for Inherited Arrhythmias"
+title: "Too Soon to Play: The Medical Mystery Behind Second Impact Syndrome"
 dek: CRISPR-based therapies aim to correct faulty ion channels before a first
   cardiac event.
 issue: 1
-field: Cardiology
+field: Neurology
+topics:
+  - Sports-Medicine
 featured: false
-author: Eli Brandt
+author: Kody Parente
 artist: June Park
 published: 2026-09-18
 keyFindings:
