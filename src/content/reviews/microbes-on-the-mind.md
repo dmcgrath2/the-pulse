@@ -10,7 +10,7 @@ featured: true
 author: Gavin Arcuri
 authorYear: "2027"
 artist: Chelsea Adams
-art: /uploads/screenshot-2026-12-17-at-11.18.54 am.png
+art: /uploads/gemini_generated_image_8a44a8c8b6a3b610.jpeg
 published: 2026-12-13
 keyFindings:
   - Soft tissue ACL reconstruction graft preferences have changed drastically
