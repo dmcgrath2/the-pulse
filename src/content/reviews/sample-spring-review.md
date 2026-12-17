@@ -10,6 +10,7 @@ featured: false
 author: Cam Reisz
 authorYear: "2027"
 artist: June Park
+art: /uploads/gemini_generated_image_b18686e23a0661e6-1-.jpeg
 published: 2026-03-20
 keyFindings: []
 readMinutes: 6
