@@ -1,6 +1,5 @@
 ---
-title: "Audible in the Operating Room: Why Surgeons Are Benching the Hamstring
-  for the Quadriceps Tendon"
+title: "Audible in the Operating Room: Why Surgeons Are Benching the Hamstring Tendon"
 dek: Backed by stronger biomechanics, predictable thickness, and dramatically
   lower re-tear rates in young and growing athletes, the all-soft-tissue
   quadriceps tendon autograft is rapidly replacing the traditional hamstring
