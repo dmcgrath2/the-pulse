@@ -3,9 +3,8 @@ title: "Too Soon to Play: The Medical Mystery Behind Second Impact Syndrome"
 issue: 1
 order: 4
 field: Microbiology
-finding: A bacterium living in the human nose makes a compound that kills
-  drug-resistant staph.
-author: Staff Writer
+finding: "Investigating the validity of Second Impact Syndromne "
+author: Kody Parente
 artist: Dev Shah
 published: 2026-09-18
 readMinutes: 2
