@@ -1,13 +1,18 @@
 ---
-title: Sample Review From Issue 05
+title: Redesigning the Reactor and Rethinking the Risks
 dek: "Past issues work the same way: set the issue number and the piece files
   itself."
 issue: 1
 field: Public Health
+topics:
+  - Nuclear Power
 featured: false
-author: Staff Writer
+author: Cam Reisz
+authorYear: "2027"
 artist: June Park
 published: 2026-03-20
+keyFindings: []
+readMinutes: 6
 draft: false
 ---
 
