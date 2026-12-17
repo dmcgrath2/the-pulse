@@ -1,5 +1,5 @@
 ---
-title: The Antibiotic Found in a Nose
+title: "Too Soon to Play: The Medical Mystery Behind Second Impact Syndrome"
 issue: 1
 order: 4
 field: Microbiology
